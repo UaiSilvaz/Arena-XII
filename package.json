@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node test.js",
-    "build": "esbuild main.js --bundle --minify --outfile=bundle.js && node package-game.js"
+    "build": "esbuild main.js --bundle --minify --outfile=bundle.js && node package-game.js && esbuild isometric.js --bundle --minify --outfile=isometric.bundle.js"
   },
   "keywords": [],
   "author": "",

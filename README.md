@@ -72,3 +72,7 @@ O build recria bundle.js, licenses.txt e Arena XII.html. Para servir o site em d
 - [Limitações](KNOWN_ISSUES.md)
 - [Origem e situação dos recursos](ASSET_MANIFEST.md)
 - [Continuidade do desenvolvimento](AGENTS.md)
+
+## Demo gráfica — Depois da Chuva
+
+Execute `npm ci`, `npm run build` e `node deploy-site.js`. Sirva `dist` e abra `/isometric.html`. A demo é separada da simulação principal, sem combate. Clique para navegar, arraste para orbitar, use a roda para zoom ou WASD para deslocamento. Qualidade leve desativa sombras e reflexo planar. O personagem usa geometria procedural; `window.arenaDemo.installGLB(url)` permite testar um GLB local posteriormente. A meta de 60 FPS depende do dispositivo e ainda precisa ser medida em navegador real. A validação inicial foi sintática, não visual.

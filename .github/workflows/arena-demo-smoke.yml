@@ -1,0 +1,23 @@
+name: Arena 3D preview smoke test
+on:
+  push:
+    branches: [codex/arena-isometrica-voxel]
+  workflow_dispatch:
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build && node deploy-site.js
+      - run: node isometric-smoke.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-demo-captures
+          path: arena-demo*.png
+          if-no-files-found: ignore
