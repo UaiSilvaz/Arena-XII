@@ -764,7 +764,7 @@ export function animate(a, p, t, dt) {
       ? -0.61 * strike
       : (p.heavy ? 1.25 : 0.94) * slash * (p.combo ? 1 : -1));
   pivot.rotation.z =
-    water * 0.24 * Math.sin(t * 5) + stride * 0.045 + pain * 0.164;
+    water * 0.24 * Math.sin(t * 5) + stride * 0.045 + pain * 0.164 - (p.lateral||0)*gait*.065;
   a.neck.rotation.x =
     (p.studio ? -0.03 : -0.23) -
     pivot.rotation.x * 0.54 -
@@ -853,7 +853,9 @@ export function animate(a, p, t, dt) {
       side = mix(side, 0.26 * sign, hold);
     }
     legs[i].rotation.x = damp(legs[i].rotation.x, thigh, fast);
-    legs[i].rotation.z = sign * (0.076 + 0.15 * strike + 0.16 * low);
+    const lateral=hold||swim?0:(p.lateral||0)*gait;
+    legs[i].rotation.z = sign * (0.076 + 0.15 * strike + 0.16 * low) + lateral*(.12+.21*Math.cos(h));
+    legs[i].rotation.y = mix(legs[i].rotation.y,lateral*.25,fast);
     knees[i].rotation.x = mix(knees[i].rotation.x, knee, fast);
     feet[i].rotation.x = mix(
       feet[i].rotation.x,
