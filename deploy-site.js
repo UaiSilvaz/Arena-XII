@@ -13,3 +13,5 @@ writeFileSync(
     release: "2026.12-canopy",
   }),
 );
+
+await import("./preview-assets.js");
