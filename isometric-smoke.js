@@ -9,15 +9,15 @@ const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+new URL(
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 let browser;try{
 browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
-const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
+const page=await browser.newPage({viewport:{width:1100,height:700}}),errors=[];
 page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
 await page.goto("http://127.0.0.1:"+server.address().port+"/isometric.html",{waitUntil:"load"});
 await page.waitForFunction(()=>document.documentElement.dataset.arenaReady==="true",{},{timeout:90000});
 const state=()=>page.evaluate(()=>window.arenaPreview());
 await page.screenshot({path:"arena-demo-third-person.png"});
 const before=await state();assert.equal(before.view,1);assert.ok(before.triangles>0,"no triangles rendered");
-await page.mouse.move(730,450);await page.mouse.move(810,420);await page.waitForFunction(y=>Math.abs(window.arenaPreview().cameraYaw-y)>.01,before.cameraYaw);
-await page.keyboard.down("w");await page.waitForTimeout(1600);await page.keyboard.up("w");
+await page.mouse.move(530,350);await page.mouse.move(610,320);await page.waitForFunction(y=>Math.abs(window.arenaPreview().cameraYaw-y)>.01,before.cameraYaw);
+await page.keyboard.down("w");await page.waitForFunction(b=>Math.hypot(window.arenaPreview().x-b.x,window.arenaPreview().z-b.z)>.18,before,{timeout:25000});await page.keyboard.up("w");
 const after=await state();assert.ok(Math.hypot(after.x-before.x,after.z-before.z)>.1,"movement failed");
 await page.selectOption("#gender","23");await page.waitForFunction(()=>window.arenaPreview().gender===23);
 await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===2);
