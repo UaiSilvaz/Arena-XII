@@ -14,9 +14,9 @@ await new Promise(r=>server.listen(0,"127.0.0.1",r));
 let browser;try{
 browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 const page=await browser.newPage({viewport:{width:1100,height:700}}),errors=[];
-page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+page.on("pageerror",e=>{errors.push(e.message);console.error("BROWSER ERROR",e.stack||e.message)});page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.error("BROWSER CONSOLE",m.text())}});
 await page.goto("http://127.0.0.1:"+server.address().port+"/isometric.html",{waitUntil:"load"});
-await page.waitForFunction(()=>document.documentElement.dataset.arenaReady==="true",{},{timeout:90000});
+try{await page.waitForFunction(()=>document.documentElement.dataset.arenaReady==="true",{},{timeout:45000})}catch(e){console.error("BOOT",await page.locator("#loading-text").textContent(),errors);await page.screenshot({path:"arena-demo-boot-error.png"}).catch(()=>{});throw e}
 const state=()=>page.evaluate(()=>window.arenaPreview());
 await page.screenshot({path:"arena-demo-third-person.png"});
 await page.waitForFunction(()=>window.arenaPreview().rigged===true,{},{timeout:90000});await page.waitForFunction(()=>window.arenaPreview().wolf===true,{},{timeout:90000});await page.screenshot({path:"arena-demo-rigged-male.png"});const before=await state();assert.ok(before.rigClips>=25,"new animation clips must load");assert.ok(before.butterflies>=10,"ambient wildlife");assert.equal(before.view,1);assert.ok(before.triangles>0,"no triangles rendered");assert.equal(before.shoulderSide,1);await page.keyboard.press("q");await page.waitForFunction(()=>window.arenaPreview().shoulderSide===-1);await page.keyboard.press("q");await page.waitForFunction(()=>window.arenaPreview().shoulderSide===1);
