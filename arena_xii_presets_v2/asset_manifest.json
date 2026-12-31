@@ -1,0 +1,498 @@
+{
+  "schema_version": 2,
+  "assets": [
+    {
+      "id": "item_small_pack",
+      "item_id": "small_pack",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_large_pack",
+      "item_id": "large_pack",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_bow",
+      "item_id": "bow",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_quiver",
+      "item_id": "quiver",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_arrows",
+      "item_id": "arrows",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_knife",
+      "item_id": "knife",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_hatchet",
+      "item_id": "hatchet",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_canteen",
+      "item_id": "canteen",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_rope",
+      "item_id": "rope",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_medkit",
+      "item_id": "medkit",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_food",
+      "item_id": "food",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_torch",
+      "item_id": "torch",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_spear",
+      "item_id": "spear",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_longsword",
+      "item_id": "longsword",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_shortsword",
+      "item_id": "shortsword",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_trident",
+      "item_id": "trident",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_battle_axe",
+      "item_id": "battle_axe",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_dagger",
+      "item_id": "dagger",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_sickle",
+      "item_id": "sickle",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_sai",
+      "item_id": "sai",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_nunchaku",
+      "item_id": "nunchaku",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_spiked_club",
+      "item_id": "spiked_club",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_shield",
+      "item_id": "shield",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_slingshot",
+      "item_id": "slingshot",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_net",
+      "item_id": "net",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_sleeping_bag",
+      "item_id": "sleeping_bag",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_spile",
+      "item_id": "spile",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_binoculars",
+      "item_id": "binoculars",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_tarp",
+      "item_id": "tarp",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_bandage",
+      "item_id": "bandage",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_rations_extra",
+      "item_id": "rations_extra",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_stones",
+      "item_id": "stones",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_wire",
+      "item_id": "wire",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_blowgun",
+      "item_id": "blowgun",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    },
+    {
+      "id": "item_game_darts",
+      "item_id": "game_darts",
+      "status": "missing_model",
+      "model_uri": null,
+      "license": null,
+      "required": [
+        "mesh",
+        "materials",
+        "icon",
+        "attachment_calibration"
+      ]
+    }
+  ],
+  "user_reference_mapping": [
+    {
+      "item_id": "quiver",
+      "filename": "image(20261228-174146).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "longsword",
+      "filename": "image(20261228-174206).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "sai",
+      "filename": "image(20261228-174218).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "trident",
+      "filename": "image(20261228-174234).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "nunchaku",
+      "filename": "image(20261228-174253).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "spiked_club",
+      "filename": "image(20261228-174322).webp",
+      "usage": "visual_reference_only"
+    },
+    {
+      "item_id": "battle_axe",
+      "filename": "image(20261228-174417).webp",
+      "usage": "visual_reference_only"
+    }
+  ],
+  "notes": "Imagens não incluídas nem convertidas em modelos. IDs são contratos. Resolver modelos originais/licenciados; não copiar marcas ou arte."
+}

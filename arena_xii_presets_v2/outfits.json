@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "asset_ids_are_placeholders": true,
+  "shared_rig": "humanoid_shared_v1",
+  "body_presets": {
+    "male": {
+      "height_m": [
+        1.58,
+        1.92
+      ],
+      "mesh_id": "body_male"
+    },
+    "female": {
+      "height_m": [
+        1.48,
+        1.85
+      ],
+      "mesh_id": "body_female"
+    }
+  },
+  "variation": {
+    "height_seeded": true,
+    "face_seeded": true,
+    "hair_seeded": true,
+    "skin_tone_seeded": true,
+    "body_shape_seeded": true,
+    "gender_stat_bonus": false
+  },
+  "outfits": [
+    {
+      "id": "d01_male",
+      "district_id": "d01",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#c5b69b",
+        "shirt": "#68635d",
+        "trousers": "#403c37",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d01_female",
+      "district_id": "d01",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#c5b69b",
+        "shirt": "#68635d",
+        "trousers": "#403c37",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d02_male",
+      "district_id": "d02",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#42474b",
+        "shirt": "#777b7c",
+        "trousers": "#302f30",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d02_female",
+      "district_id": "d02",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#42474b",
+        "shirt": "#777b7c",
+        "trousers": "#302f30",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d03_male",
+      "district_id": "d03",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#455764",
+        "shirt": "#78858c",
+        "trousers": "#303a42",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d03_female",
+      "district_id": "d03",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#455764",
+        "shirt": "#78858c",
+        "trousers": "#303a42",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d04_male",
+      "district_id": "d04",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#36555c",
+        "shirt": "#6b8584",
+        "trousers": "#b0b5a2",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d04_female",
+      "district_id": "d04",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#36555c",
+        "shirt": "#6b8584",
+        "trousers": "#b0b5a2",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d05_male",
+      "district_id": "d05",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#82794b",
+        "shirt": "#b0a47b",
+        "trousers": "#44443a",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d05_female",
+      "district_id": "d05",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#82794b",
+        "shirt": "#b0a47b",
+        "trousers": "#44443a",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d06_male",
+      "district_id": "d06",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#525b68",
+        "shirt": "#7e8992",
+        "trousers": "#3c4146",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d06_female",
+      "district_id": "d06",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#525b68",
+        "shirt": "#7e8992",
+        "trousers": "#3c4146",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d07_male",
+      "district_id": "d07",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#3e503b",
+        "shirt": "#6b7654",
+        "trousers": "#564439",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d07_female",
+      "district_id": "d07",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#3e503b",
+        "shirt": "#6b7654",
+        "trousers": "#564439",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d08_male",
+      "district_id": "d08",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#665360",
+        "shirt": "#91818a",
+        "trousers": "#423a43",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d08_female",
+      "district_id": "d08",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#665360",
+        "shirt": "#91818a",
+        "trousers": "#423a43",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d09_male",
+      "district_id": "d09",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#a49465",
+        "shirt": "#756b4b",
+        "trousers": "#c2b799",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d09_female",
+      "district_id": "d09",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#a49465",
+        "shirt": "#756b4b",
+        "trousers": "#c2b799",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d10_male",
+      "district_id": "d10",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#68503b",
+        "shirt": "#947b5c",
+        "trousers": "#423a2d",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d10_female",
+      "district_id": "d10",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#68503b",
+        "shirt": "#947b5c",
+        "trousers": "#423a2d",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d11_male",
+      "district_id": "d11",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#666c3e",
+        "shirt": "#92936a",
+        "trousers": "#574631",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d11_female",
+      "district_id": "d11",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#666c3e",
+        "shirt": "#92936a",
+        "trousers": "#574631",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d12_male",
+      "district_id": "d12",
+      "body_preset": "male",
+      "palette": {
+        "jacket": "#33363b",
+        "shirt": "#53565a",
+        "trousers": "#746b5e",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_male",
+        "field_jacket_male",
+        "field_trousers_male",
+        "field_boots_male",
+        "plain_belt_male"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    },
+    {
+      "id": "d12_female",
+      "district_id": "d12",
+      "body_preset": "female",
+      "palette": {
+        "jacket": "#33363b",
+        "shirt": "#53565a",
+        "trousers": "#746b5e",
+        "boots": "#34332e",
+        "belt": "#544b3e"
+      },
+      "garments": [
+        "base_shirt_female",
+        "field_jacket_female",
+        "field_trousers_female",
+        "field_boots_female",
+        "plain_belt_female"
+      ],
+      "initial_equipment": [],
+      "initial_inventory": [],
+      "material_states": [
+        "clean",
+        "wet",
+        "muddy",
+        "dusty",
+        "worn"
+      ],
+      "rig_profile": "humanoid_shared_v1"
+    }
+  ]
+}

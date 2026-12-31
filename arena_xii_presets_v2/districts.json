@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "note": "Setores econômicos inspirados na obra; paletas, exposição à água e atributos são regras originais propostas, não cânone.",
+  "districts": [
+    {
+      "id": "d01",
+      "name": "Luxo",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.35,
+      "stamina_skill": 0.45,
+      "outfit_ids": [
+        "d01_male",
+        "d01_female"
+      ]
+    },
+    {
+      "id": "d02",
+      "name": "Defesa e alvenaria",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.8,
+      "stamina_skill": 0.5,
+      "outfit_ids": [
+        "d02_male",
+        "d02_female"
+      ]
+    },
+    {
+      "id": "d03",
+      "name": "Tecnologia",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.35,
+      "stamina_skill": 0.45,
+      "outfit_ids": [
+        "d03_male",
+        "d03_female"
+      ]
+    },
+    {
+      "id": "d04",
+      "name": "Pesca",
+      "selection_weight": 1,
+      "water_exposure": "coastal",
+      "swim_default": "expert",
+      "climb_skill": 0.45,
+      "stamina_skill": 0.85,
+      "outfit_ids": [
+        "d04_male",
+        "d04_female"
+      ]
+    },
+    {
+      "id": "d05",
+      "name": "Energia",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.4,
+      "stamina_skill": 0.45,
+      "outfit_ids": [
+        "d05_male",
+        "d05_female"
+      ]
+    },
+    {
+      "id": "d06",
+      "name": "Transporte",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.45,
+      "stamina_skill": 0.65,
+      "outfit_ids": [
+        "d06_male",
+        "d06_female"
+      ]
+    },
+    {
+      "id": "d07",
+      "name": "Madeira",
+      "selection_weight": 1,
+      "water_exposure": "inland",
+      "swim_default": "basic",
+      "climb_skill": 0.8,
+      "stamina_skill": 0.75,
+      "outfit_ids": [
+        "d07_male",
+        "d07_female"
+      ]
+    },
+    {
+      "id": "d08",
+      "name": "Têxtil",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.35,
+      "stamina_skill": 0.5,
+      "outfit_ids": [
+        "d08_male",
+        "d08_female"
+      ]
+    },
+    {
+      "id": "d09",
+      "name": "Grãos",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.5,
+      "stamina_skill": 0.55,
+      "outfit_ids": [
+        "d09_male",
+        "d09_female"
+      ]
+    },
+    {
+      "id": "d10",
+      "name": "Pecuária",
+      "selection_weight": 1,
+      "water_exposure": "inland",
+      "swim_default": "basic",
+      "climb_skill": 0.55,
+      "stamina_skill": 0.65,
+      "outfit_ids": [
+        "d10_male",
+        "d10_female"
+      ]
+    },
+    {
+      "id": "d11",
+      "name": "Agricultura",
+      "selection_weight": 1,
+      "water_exposure": "inland",
+      "swim_default": "basic",
+      "climb_skill": 0.75,
+      "stamina_skill": 0.7,
+      "outfit_ids": [
+        "d11_male",
+        "d11_female"
+      ]
+    },
+    {
+      "id": "d12",
+      "name": "Mineração",
+      "selection_weight": 1,
+      "water_exposure": "low",
+      "swim_default": "none",
+      "climb_skill": 0.7,
+      "stamina_skill": 0.65,
+      "outfit_ids": [
+        "d12_male",
+        "d12_female"
+      ]
+    }
+  ]
+}

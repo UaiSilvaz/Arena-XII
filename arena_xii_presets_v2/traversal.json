@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "units": "meters_seconds_degrees",
+  "states": [
+    "grounded",
+    "walk",
+    "run",
+    "crouch",
+    "airborne",
+    "climb",
+    "wade",
+    "swim",
+    "dive",
+    "struggle",
+    "recover",
+    "incapacitated"
+  ],
+  "caves": {
+    "entry": "continuous_geometry",
+    "exit": "continuous_geometry",
+    "teleport": false,
+    "interaction_button": false,
+    "roof_occlusion": "fade camera-obstructing geometry only",
+    "camera_collision": true,
+    "navmesh": "connected floor surfaces, separate layers for overlapping levels, links only for genuine traversal gaps",
+    "lighting": "smooth blend by volumes",
+    "map": "reveal explored underground separately",
+    "npc_support": true
+  },
+  "mountains": {
+    "walk_max_slope_deg": 38,
+    "scramble_max_slope_deg": 55,
+    "climb_requires_authored_surface": true,
+    "climb_auto_on_forward_contact": true,
+    "climb_requires_stamina": true,
+    "steep_unmarked_surfaces_block": true,
+    "downhill_speed_limit": true,
+    "ledge_clearance_check": true,
+    "fall_recovery": true
+  },
+  "water": {
+    "auto_transition": true,
+    "wade_depth_ratio_of_height": 0.4,
+    "swim_depth_ratio_of_height": 0.65,
+    "exit_hysteresis_ratio": 0.08,
+    "profiles": {
+      "none": {
+        "deep_water_behavior": "struggle_then_incapacitated",
+        "speed_m_s": 0.45,
+        "stamina_drain_per_s": 12,
+        "dive_enabled": false
+      },
+      "basic": {
+        "deep_water_behavior": "swim",
+        "speed_m_s": 1.05,
+        "stamina_drain_per_s": 4,
+        "dive_enabled": false
+      },
+      "expert": {
+        "deep_water_behavior": "swim",
+        "speed_m_s": 1.75,
+        "stamina_drain_per_s": 2,
+        "dive_enabled": true
+      }
+    },
+    "non_swimmer_can_wade": true,
+    "heavy_load_penalty": true,
+    "current_enabled": true,
+    "buoyancy_enabled": true,
+    "oxygen_enabled": true,
+    "npc_uses_same_rules": true,
+    "water_learning_enabled_by_default": false,
+    "shore_reentry_grace_s": 2
+  },
+  "camera": {
+    "projection": "orthographic_or_low_fov",
+    "pitch_deg": 45,
+    "zoom_enabled": true,
+    "cave_roof_fade": true,
+    "never_reveal_unseen_entities_in_player_mode": true
+  },
+  "tuning_note": "All numeric values are starting game-balance proposals; validate with actual physics and playtesting."
+}

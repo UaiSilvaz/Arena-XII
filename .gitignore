@@ -1,0 +1,21 @@
+node_modules/
+.vercel/
+arena-xii-fronteira-4/
+dist/
+.env
+.env.*
+*.jpg
+*.zip
+Arena XII*.html
+*-preview.png
+bundle.js
+qa-*.js
+duel-qa.js
+champions.js
+champions.png
+faces.png
+__pycache__/
+*.log
+vista.png
+
+REFERENCIAS_LOCAIS.md

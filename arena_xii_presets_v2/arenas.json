@@ -1,0 +1,609 @@
+{
+  "schema_version": 2,
+  "arenas": [
+    {
+      "id": "stadium_010",
+      "name": "Estádio da Capital",
+      "edition": 10,
+      "origin": "canon",
+      "participant_count": 24,
+      "reference_summary": "Estádio antigo danificado, arquibancadas, corredores e serpentes modificadas.",
+      "proposed_layout": {
+        "regions": [
+          "campo central",
+          "arquibancadas",
+          "escombros",
+          "túneis"
+        ],
+        "topology": "compacta, entradas de túnel conectadas",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "snake_mutts",
+        "blackout"
+      ],
+      "featured_loot": [
+        "knife",
+        "shortsword",
+        "spear"
+      ],
+      "ruleset": "early_games",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "paradise_050",
+      "name": "Paraíso enganoso",
+      "edition": 50,
+      "origin": "canon",
+      "participant_count": 48,
+      "reference_summary": "Prado, montanha, floresta, recursos naturais perigosos, labirinto de vegetação e criaturas alteradas.",
+      "proposed_layout": {
+        "regions": [
+          "prado",
+          "bosque",
+          "labirinto vegetal",
+          "montanha",
+          "subnível técnico"
+        ],
+        "topology": "larga e vertical; acessos ao subnível opcionais",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "unsafe_resources",
+        "pollen",
+        "mutts"
+      ],
+      "featured_loot": [
+        "dagger",
+        "blowgun",
+        "spear",
+        "bow"
+      ],
+      "ruleset": "quell_48",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "dam_070",
+      "name": "Vale da represa",
+      "edition": 70,
+      "origin": "partial",
+      "participant_count": 24,
+      "reference_summary": "Jogos de Annie: terremoto rompe uma barragem e grande parte da arena inunda. O mapa completo não é conhecido.",
+      "proposed_layout": {
+        "regions": [
+          "represa",
+          "vale",
+          "encostas",
+          "ilhas altas",
+          "ponte"
+        ],
+        "topology": "vale com cotas de inundação",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "quake",
+        "flood"
+      ],
+      "featured_loot": [
+        "trident",
+        "net",
+        "spear",
+        "knife"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "city_073",
+      "name": "Cidade em ruínas",
+      "edition": 73,
+      "origin": "film",
+      "participant_count": 24,
+      "reference_summary": "Trecho do primeiro filme mostra cenário urbano arruinado; planta integral não revelada.",
+      "proposed_layout": {
+        "regions": [
+          "ruas",
+          "prédios",
+          "pátios",
+          "porões",
+          "telhados"
+        ],
+        "topology": "rede urbana com vias redundantes",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "blackout",
+        "dust",
+        "collapse"
+      ],
+      "featured_loot": [
+        "shortsword",
+        "knife",
+        "spiked_club",
+        "sai"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "forest_074",
+      "name": "Floresta temperada",
+      "edition": 74,
+      "origin": "canon",
+      "participant_count": 24,
+      "reference_summary": "Floresta, lago, riachos, campos, Cornucópia e criaturas modificadas.",
+      "proposed_layout": {
+        "regions": [
+          "clareira central",
+          "floresta",
+          "lago",
+          "campo alto",
+          "caverna",
+          "encostas"
+        ],
+        "topology": "mundo contínuo com relevo e cobertura",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "fire",
+        "drought",
+        "tracker_jackers",
+        "mutts"
+      ],
+      "featured_loot": [
+        "bow",
+        "spear",
+        "knife",
+        "longsword",
+        "battle_axe"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "clock_075",
+      "name": "Ilha do relógio",
+      "edition": 75,
+      "origin": "canon",
+      "participant_count": 24,
+      "reference_summary": "Lago salgado, Cornucópia, selva dividida em doze setores de eventos periódicos; tributos são vencedores.",
+      "proposed_layout": {
+        "regions": [
+          "ilha central",
+          "lago salgado",
+          "doze setores",
+          "praias",
+          "selva"
+        ],
+        "topology": "doze setores radiais",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "clock_cycle",
+        "center_rotation"
+      ],
+      "featured_loot": [
+        "bow",
+        "trident",
+        "battle_axe",
+        "knife",
+        "net"
+      ],
+      "ruleset": "victors",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "cold_mention",
+      "name": "Ermo gelado",
+      "edition": null,
+      "origin": "mentioned",
+      "participant_count": 24,
+      "reference_summary": "O primeiro livro menciona uma edição extremamente fria, sem lenha disponível; número e mapa não confirmados.",
+      "proposed_layout": {
+        "regions": [
+          "tundra",
+          "rochas",
+          "lago congelado",
+          "abrigos"
+        ],
+        "topology": "hipótese de terreno; não cartografia oficial",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "cold",
+        "whiteout"
+      ],
+      "featured_loot": [
+        "hatchet",
+        "knife",
+        "spear"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "sand_mention",
+      "name": "Deserto pedregoso",
+      "edition": null,
+      "origin": "mentioned",
+      "participant_count": 24,
+      "reference_summary": "O primeiro livro menciona ambiente de areia, pedras e arbustos; número e mapa não confirmados.",
+      "proposed_layout": {
+        "regions": [
+          "dunas",
+          "rochas",
+          "cânions",
+          "abrigos sombreados"
+        ],
+        "topology": "hipótese de terreno; não cartografia oficial",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "heat",
+        "dust",
+        "drought"
+      ],
+      "featured_loot": [
+        "spear",
+        "knife",
+        "slingshot"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_fjords",
+      "name": "Fiordes de vidro",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: costa fria, marés e caminhos rochosos.",
+      "proposed_layout": {
+        "regions": [
+          "fiorde",
+          "cavernas",
+          "ilhas",
+          "trilhas altas"
+        ],
+        "topology": "conectividade por terra e água",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "tide",
+        "cold",
+        "fog"
+      ],
+      "featured_loot": [
+        "trident",
+        "net",
+        "bow"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_karst",
+      "name": "Montanhas ocas",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: carste, cavernas e rios subterrâneos.",
+      "proposed_layout": {
+        "regions": [
+          "montanha",
+          "caverna",
+          "rio subterrâneo",
+          "dolinas"
+        ],
+        "topology": "rede de níveis contínuos",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "blackout",
+        "flood",
+        "collapse"
+      ],
+      "featured_loot": [
+        "hatchet",
+        "knife",
+        "spear"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_marsh",
+      "name": "Pântano silencioso",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: brejo e vegetação espessa.",
+      "proposed_layout": {
+        "regions": [
+          "brejo",
+          "passarelas",
+          "ilhas de solo firme",
+          "bosque"
+        ],
+        "topology": "caminhos de piso firme e raso",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "fog",
+        "tide",
+        "mutts"
+      ],
+      "featured_loot": [
+        "net",
+        "spear",
+        "sickle"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_glass",
+      "name": "Jardim de vidro",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: estufas abandonadas e corredores vegetais.",
+      "proposed_layout": {
+        "regions": [
+          "estufas",
+          "jardins",
+          "corredores",
+          "reservatório"
+        ],
+        "topology": "setores conectados por passagens",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "heat",
+        "blackout",
+        "fog"
+      ],
+      "featured_loot": [
+        "sickle",
+        "dagger",
+        "slingshot"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_industrial",
+      "name": "Complexo industrial",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: infraestrutura industrial desativada.",
+      "proposed_layout": {
+        "regions": [
+          "galpões",
+          "pátios",
+          "túneis",
+          "plataformas"
+        ],
+        "topology": "andares conectados por rampas e escadas",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "blackout",
+        "steam",
+        "collapse"
+      ],
+      "featured_loot": [
+        "shortsword",
+        "spiked_club",
+        "nunchaku"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_redwood",
+      "name": "Floresta vertical",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: árvores gigantes e ravinas.",
+      "proposed_layout": {
+        "regions": [
+          "bosque",
+          "pontes",
+          "trilhas altas",
+          "riachos"
+        ],
+        "topology": "rotas alternativas em múltiplas alturas",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "storm",
+        "fire",
+        "mutts"
+      ],
+      "featured_loot": [
+        "bow",
+        "battle_axe",
+        "spear"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_volcanic",
+      "name": "Ilha de cinzas",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: terreno vulcânico e costa.",
+      "proposed_layout": {
+        "regions": [
+          "planície de cinzas",
+          "costa",
+          "tubos de lava frios",
+          "colinas"
+        ],
+        "topology": "múltiplos caminhos seguros",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "ash",
+        "heat",
+        "quake"
+      ],
+      "featured_loot": [
+        "trident",
+        "hatchet",
+        "longsword"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_monsoon",
+      "name": "Arquipélago das monções",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: ilhas tropicais com chuvas e marés.",
+      "proposed_layout": {
+        "regions": [
+          "ilhas",
+          "mangue",
+          "praia",
+          "pontes",
+          "rochedos"
+        ],
+        "topology": "rotas com alternativas para não nadadores",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "storm",
+        "tide",
+        "flood"
+      ],
+      "featured_loot": [
+        "trident",
+        "net",
+        "bow"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_canyon",
+      "name": "Cânion dos ecos",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: desfiladeiros e passagens rochosas.",
+      "proposed_layout": {
+        "regions": [
+          "cânion",
+          "mesetas",
+          "caverna",
+          "riacho"
+        ],
+        "topology": "rampas, trilhas, atalhos escaláveis",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "dust",
+        "flood",
+        "heat"
+      ],
+      "featured_loot": [
+        "spear",
+        "slingshot",
+        "knife"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    },
+    {
+      "id": "original_orchard",
+      "name": "Pomar artificial",
+      "edition": null,
+      "origin": "original",
+      "participant_count": 24,
+      "reference_summary": "Original: pomar simétrico e canais de irrigação.",
+      "proposed_layout": {
+        "regions": [
+          "pomar",
+          "canais",
+          "silos",
+          "bosque"
+        ],
+        "topology": "labirinto aberto e caminhos de serviço",
+        "force_field": true,
+        "seamless_traversal": true
+      },
+      "event_ids": [
+        "unsafe_resources",
+        "fog",
+        "blackout"
+      ],
+      "featured_loot": [
+        "sickle",
+        "bow",
+        "dagger"
+      ],
+      "ruleset": "standard",
+      "asset_status": "unresolved",
+      "layout_status": "design_only"
+    }
+  ],
+  "clock_075": {
+    "sector_count": 12,
+    "cycle_hours": 12,
+    "known_sector_by_start_hour": {
+      "12": "lightning",
+      "1": "blood_rain",
+      "2": "toxic_fog",
+      "3": "monkey_mutts",
+      "10": "wave"
+    },
+    "known_unassigned": [
+      "jabberjays"
+    ],
+    "unknown_sector_policy": "leave unspecified in reference; optional original hazards in sandbox",
+    "time_scale": "configurable",
+    "sector_events_local": true
+  }
+}

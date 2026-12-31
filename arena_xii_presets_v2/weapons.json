@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "notes": "Atributos fictícios 0–100, não dimensões ou propriedades reais. Famílias canônicas não implicam modelo específico igual ao das imagens.",
+  "weapons": [
+    {
+      "item_id": "bow",
+      "origin": "canon",
+      "game_stats": {
+        "power": 65,
+        "speed": 45,
+        "range_rating": 95
+      },
+      "rarity": "rare",
+      "ammo_item": "arrows",
+      "animation_set": "weapon_bow",
+      "handling_skill": "bow",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "longsword",
+      "origin": "adaptation",
+      "game_stats": {
+        "power": 75,
+        "speed": 55,
+        "range_rating": 45
+      },
+      "rarity": "rare",
+      "ammo_item": null,
+      "animation_set": "weapon_longsword",
+      "handling_skill": "longsword",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "shortsword",
+      "origin": "film_family",
+      "game_stats": {
+        "power": 55,
+        "speed": 75,
+        "range_rating": 30
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_shortsword",
+      "handling_skill": "shortsword",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "trident",
+      "origin": "canon",
+      "game_stats": {
+        "power": 70,
+        "speed": 50,
+        "range_rating": 65
+      },
+      "rarity": "rare",
+      "ammo_item": null,
+      "animation_set": "weapon_trident",
+      "handling_skill": "trident",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "spear",
+      "origin": "canon",
+      "game_stats": {
+        "power": 60,
+        "speed": 60,
+        "range_rating": 65
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_spear",
+      "handling_skill": "spear",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "battle_axe",
+      "origin": "canon",
+      "game_stats": {
+        "power": 85,
+        "speed": 35,
+        "range_rating": 35
+      },
+      "rarity": "rare",
+      "ammo_item": null,
+      "animation_set": "weapon_battle_axe",
+      "handling_skill": "battle_axe",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "hatchet",
+      "origin": "canon_family",
+      "game_stats": {
+        "power": 48,
+        "speed": 70,
+        "range_rating": 25
+      },
+      "rarity": "common",
+      "ammo_item": null,
+      "animation_set": "weapon_hatchet",
+      "handling_skill": "hatchet",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "knife",
+      "origin": "canon",
+      "game_stats": {
+        "power": 35,
+        "speed": 95,
+        "range_rating": 15
+      },
+      "rarity": "common",
+      "ammo_item": null,
+      "animation_set": "weapon_knife",
+      "handling_skill": "knife",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "dagger",
+      "origin": "canon_family",
+      "game_stats": {
+        "power": 35,
+        "speed": 95,
+        "range_rating": 15
+      },
+      "rarity": "common",
+      "ammo_item": null,
+      "animation_set": "weapon_dagger",
+      "handling_skill": "dagger",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "sickle",
+      "origin": "film_family",
+      "game_stats": {
+        "power": 55,
+        "speed": 65,
+        "range_rating": 30
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_sickle",
+      "handling_skill": "sickle",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "sai",
+      "origin": "original",
+      "game_stats": {
+        "power": 40,
+        "speed": 85,
+        "range_rating": 20
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_sai",
+      "handling_skill": "sai",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "nunchaku",
+      "origin": "original",
+      "game_stats": {
+        "power": 45,
+        "speed": 85,
+        "range_rating": 25
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_nunchaku",
+      "handling_skill": "nunchaku",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "spiked_club",
+      "origin": "original",
+      "game_stats": {
+        "power": 90,
+        "speed": 25,
+        "range_rating": 35
+      },
+      "rarity": "rare",
+      "ammo_item": null,
+      "animation_set": "weapon_spiked_club",
+      "handling_skill": "spiked_club",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "shield",
+      "origin": "adaptation",
+      "game_stats": {
+        "power": 0,
+        "speed": 40,
+        "range_rating": 10
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_shield",
+      "handling_skill": "shield",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "slingshot",
+      "origin": "adaptation",
+      "game_stats": {
+        "power": 20,
+        "speed": 65,
+        "range_rating": 65
+      },
+      "rarity": "common",
+      "ammo_item": "stones",
+      "animation_set": "weapon_slingshot",
+      "handling_skill": "slingshot",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "net",
+      "origin": "canon_family",
+      "game_stats": {
+        "power": 0,
+        "speed": 40,
+        "range_rating": 25
+      },
+      "rarity": "uncommon",
+      "ammo_item": null,
+      "animation_set": "weapon_net",
+      "handling_skill": "net",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    },
+    {
+      "item_id": "blowgun",
+      "origin": "canon_family",
+      "game_stats": {
+        "power": 30,
+        "speed": 55,
+        "range_rating": 60
+      },
+      "rarity": "rare",
+      "ammo_item": "game_darts",
+      "animation_set": "weapon_blowgun",
+      "handling_skill": "blowgun",
+      "damage_model": "abstract_game_health",
+      "enabled": true
+    }
+  ]
+}

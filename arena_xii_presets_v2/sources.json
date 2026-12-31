@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "fathom": "https://www.fathomentertainment.com/blog/every-hunger-games-arena-ranked/",
+    "scholastic": "https://schol.ca/our-books/book/sunrise-on-the-reaping-a-hunger-games-novel-9781546171461",
+    "sparknotes": "https://www.sparknotes.com/lit/sunrise-on-the-reaping/summary/",
+    "audible": "https://www.audible.com/blog/article-the-hunger-games-explained",
+    "forest": "https://bookanalysis.com/the-hunger-games/74th-hunger-games-arena/",
+    "film_weapons": "https://www.wired.com/2012/08/video-hunger-games-weapons/",
+    "previous_arenas": "https://scifi.stackexchange.com/questions/10805/what-were-other-arenas-set-up-like-in-previous-hunger-games/11585",
+    "film_50": "https://ew.com/the-hunger-games-sunrise-on-the-reaping-arena-cinematography-12135620"
+  },
+  "arena_sources": {
+    "stadium_010": [
+      "fathom"
+    ],
+    "paradise_050": [
+      "scholastic",
+      "sparknotes",
+      "film_50"
+    ],
+    "dam_070": [
+      "audible"
+    ],
+    "city_073": [
+      "fathom"
+    ],
+    "forest_074": [
+      "fathom",
+      "forest"
+    ],
+    "clock_075": [
+      "fathom"
+    ],
+    "cold_mention": [
+      "previous_arenas"
+    ],
+    "sand_mention": [
+      "previous_arenas"
+    ]
+  },
+  "notes": "Referências públicas e resumos, não leitura integral das obras. Nomes de arenas são rótulos de projeto; plantas e parâmetros são propostas."
+}

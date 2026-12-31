@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "selection": {
+    "player_input": [
+      "preferred_body_preset"
+    ],
+    "allowed_body_presets": [
+      "male",
+      "female"
+    ],
+    "district_choice": "uniform_random_1_to_12",
+    "reroll_allowed": false,
+    "assign_before_character_creation": true,
+    "seeded_random": true,
+    "reserve_player_slot": true,
+    "spectator_mode_has_no_player_slot": true,
+    "same_district_alliance_optional": true
+  },
+  "editions": {
+    "standard": {
+      "district_count": 12,
+      "male_per_district": 1,
+      "female_per_district": 1,
+      "total": 24
+    },
+    "special_48": {
+      "district_count": 12,
+      "male_per_district": 2,
+      "female_per_district": 2,
+      "total": 48
+    }
+  },
+  "start": {
+    "equipment_empty": true,
+    "inventory_empty": true,
+    "initial_stats": {
+      "health": 100,
+      "stamina": 100,
+      "hunger": 0,
+      "thirst": 0
+    },
+    "platform_countdown_s": 60,
+    "barrier": "permanent_in_standard_mode",
+    "loot_spawn": "world_only",
+    "win_condition": "one_active_participant",
+    "simultaneous_final_elimination": "draw_no_winner"
+  },
+  "events": {
+    "elimination_once": true,
+    "nightly_memorial": true,
+    "spectator_follow": true
+  },
+  "director": {
+    "environmental_zones": true,
+    "fixed_shrink_required": false,
+    "optional_shrinking_mode": true,
+    "deterministic_seed": true
+  }
+}

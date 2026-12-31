@@ -1,0 +1,488 @@
+{
+  "schema_version": 2,
+  "asset_ids_are_placeholders": true,
+  "slots": {
+    "hand_r": {
+      "bone": "hand_r",
+      "capacity": 1
+    },
+    "hand_l": {
+      "bone": "hand_l",
+      "capacity": 1
+    },
+    "back_pack": {
+      "bone": "spine_upper",
+      "capacity": 1
+    },
+    "back_weapon": {
+      "bone": "spine_upper",
+      "capacity": 1
+    },
+    "back_quiver": {
+      "bone": "spine_upper",
+      "capacity": 1
+    },
+    "belt_l": {
+      "bone": "pelvis",
+      "capacity": 1
+    },
+    "belt_r": {
+      "bone": "pelvis",
+      "capacity": 1
+    },
+    "pack_side_l": {
+      "parent_slot": "back_pack",
+      "capacity": 1
+    },
+    "pack_side_r": {
+      "parent_slot": "back_pack",
+      "capacity": 1
+    }
+  },
+  "items": [
+    {
+      "id": "small_pack",
+      "name": "Mochila pequena",
+      "mass_kg": 0.7,
+      "volume_l": 6,
+      "asset_id": "item_small_pack",
+      "stow_slots": [
+        "back_pack"
+      ],
+      "hand_slot": null,
+      "container_l": 12,
+      "container_mass_limit_kg": 8
+    },
+    {
+      "id": "large_pack",
+      "name": "Mochila de expedição",
+      "mass_kg": 1.4,
+      "volume_l": 10,
+      "asset_id": "item_large_pack",
+      "stow_slots": [
+        "back_pack"
+      ],
+      "hand_slot": null,
+      "container_l": 30,
+      "container_mass_limit_kg": 18
+    },
+    {
+      "id": "bow",
+      "name": "Arco",
+      "mass_kg": 0.8,
+      "volume_l": 4,
+      "asset_id": "item_bow",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_l",
+      "required_hands": 2
+    },
+    {
+      "id": "quiver",
+      "name": "Aljava",
+      "mass_kg": 0.3,
+      "volume_l": 2,
+      "asset_id": "item_quiver",
+      "stow_slots": [
+        "back_quiver"
+      ],
+      "hand_slot": null,
+      "container_l": 3,
+      "allowed_contents": [
+        "arrows"
+      ]
+    },
+    {
+      "id": "arrows",
+      "name": "Flechas (unidade)",
+      "mass_kg": 0.035,
+      "volume_l": 0.08,
+      "asset_id": "item_arrows",
+      "stow_slots": [],
+      "hand_slot": null,
+      "stack_limit": 20
+    },
+    {
+      "id": "knife",
+      "name": "Faca",
+      "mass_kg": 0.25,
+      "volume_l": 0.4,
+      "asset_id": "item_knife",
+      "stow_slots": [
+        "belt_r",
+        "belt_l"
+      ],
+      "hand_slot": "hand_r"
+    },
+    {
+      "id": "hatchet",
+      "name": "Machadinha",
+      "mass_kg": 0.9,
+      "volume_l": 2,
+      "asset_id": "item_hatchet",
+      "stow_slots": [
+        "pack_side_r",
+        "belt_r"
+      ],
+      "hand_slot": "hand_r"
+    },
+    {
+      "id": "canteen",
+      "name": "Cantil",
+      "mass_kg": 0.4,
+      "volume_l": 1,
+      "asset_id": "item_canteen",
+      "stow_slots": [
+        "belt_l",
+        "pack_side_l"
+      ],
+      "hand_slot": null,
+      "fluid_capacity_l": 1
+    },
+    {
+      "id": "rope",
+      "name": "Corda",
+      "mass_kg": 0.8,
+      "volume_l": 2,
+      "asset_id": "item_rope",
+      "stow_slots": [
+        "pack_side_l",
+        "pack_side_r"
+      ],
+      "hand_slot": null
+    },
+    {
+      "id": "medkit",
+      "name": "Kit de recuperação",
+      "mass_kg": 0.4,
+      "volume_l": 1,
+      "asset_id": "item_medkit",
+      "stow_slots": [
+        "belt_l",
+        "belt_r"
+      ],
+      "hand_slot": null
+    },
+    {
+      "id": "food",
+      "name": "Ração",
+      "mass_kg": 0.2,
+      "volume_l": 0.3,
+      "asset_id": "item_food",
+      "stow_slots": [],
+      "hand_slot": null,
+      "stack_limit": 5
+    },
+    {
+      "id": "torch",
+      "name": "Lanterna",
+      "mass_kg": 0.2,
+      "volume_l": 0.4,
+      "asset_id": "item_torch",
+      "stow_slots": [
+        "belt_l",
+        "belt_r"
+      ],
+      "hand_slot": "hand_r"
+    },
+    {
+      "id": "spear",
+      "name": "Lança",
+      "mass_kg": 1.2,
+      "volume_l": 6,
+      "asset_id": "item_spear",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2
+    },
+    {
+      "id": "longsword",
+      "name": "Espada longa",
+      "asset_id": "item_longsword",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "shortsword",
+      "name": "Espada curta",
+      "asset_id": "item_shortsword",
+      "stow_slots": [
+        "belt_r",
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 1,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "trident",
+      "name": "Tridente",
+      "asset_id": "item_trident",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "battle_axe",
+      "name": "Machado",
+      "asset_id": "item_battle_axe",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "dagger",
+      "name": "Adaga",
+      "asset_id": "item_dagger",
+      "stow_slots": [
+        "belt_r",
+        "belt_l"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 1,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "sickle",
+      "name": "Foice",
+      "asset_id": "item_sickle",
+      "stow_slots": [
+        "belt_r",
+        "belt_l"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 1,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "sai",
+      "name": "Sai",
+      "asset_id": "item_sai",
+      "stow_slots": [
+        "belt_r",
+        "belt_l"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 1,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "nunchaku",
+      "name": "Nunchaku",
+      "asset_id": "item_nunchaku",
+      "stow_slots": [
+        "belt_r",
+        "belt_l"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 1,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "spiked_club",
+      "name": "Clava espinhosa",
+      "asset_id": "item_spiked_club",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "shield",
+      "name": "Escudo",
+      "asset_id": "item_shield",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_l",
+      "required_hands": 1,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "slingshot",
+      "name": "Estilingue",
+      "asset_id": "item_slingshot",
+      "stow_slots": [
+        "belt_l",
+        "belt_r"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "net",
+      "name": "Rede",
+      "asset_id": "item_net",
+      "stow_slots": [
+        "pack_side_l",
+        "pack_side_r"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "sleeping_bag",
+      "name": "Saco de dormir",
+      "asset_id": "item_sleeping_bag",
+      "stow_slots": [
+        "pack_side_l",
+        "pack_side_r"
+      ],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "spile",
+      "name": "Extrator de água",
+      "asset_id": "item_spile",
+      "stow_slots": [
+        "belt_l",
+        "belt_r"
+      ],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "binoculars",
+      "name": "Binóculo",
+      "asset_id": "item_binoculars",
+      "stow_slots": [
+        "belt_l",
+        "belt_r"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "tarp",
+      "name": "Lona",
+      "asset_id": "item_tarp",
+      "stow_slots": [
+        "pack_side_l",
+        "pack_side_r"
+      ],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "bandage",
+      "name": "Curativo",
+      "asset_id": "item_bandage",
+      "stow_slots": [],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "rations_extra",
+      "name": "Ração extra",
+      "asset_id": "item_rations_extra",
+      "stow_slots": [],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "stones",
+      "name": "Munição de estilingue",
+      "asset_id": "item_stones",
+      "stow_slots": [],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "wire",
+      "name": "Bobina de fio",
+      "asset_id": "item_wire",
+      "stow_slots": [
+        "pack_side_l",
+        "pack_side_r"
+      ],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    },
+    {
+      "id": "blowgun",
+      "name": "Zarabatana",
+      "asset_id": "item_blowgun",
+      "stow_slots": [
+        "back_weapon"
+      ],
+      "hand_slot": "hand_r",
+      "required_hands": 2,
+      "mass_kg": 1.8,
+      "volume_l": 5
+    },
+    {
+      "id": "game_darts",
+      "name": "Dardos de jogo",
+      "asset_id": "item_game_darts",
+      "stow_slots": [],
+      "hand_slot": null,
+      "required_hands": 0,
+      "mass_kg": 0.6,
+      "volume_l": 1
+    }
+  ],
+  "inventory_rules": {
+    "starting_items": [],
+    "starting_currency": 0,
+    "pocket_capacity_l": 1,
+    "pocket_mass_limit_kg": 1,
+    "two_handed_reserves_both_hands": true,
+    "visible_if_equipped_or_stowed_in_external_slot": true,
+    "hidden_if_inside_container": true,
+    "one_instance_one_owner": true,
+    "pack_drop_preserves_contents": true,
+    "pack_mount_children_follow_pack": true,
+    "swap_policy": "stow_if_valid_else_reject_or_explicit_drop",
+    "no_auto_spawn_visuals": true,
+    "attachment_offsets": "calibrate per asset and body rig in editor; never assume universal transforms",
+    "mass_includes_nested_contents": true,
+    "pickup_requires_proximity": true,
+    "asset_resolution": "resolver manifesto; ausência deve falhar validação de build de produção"
+  }
+}

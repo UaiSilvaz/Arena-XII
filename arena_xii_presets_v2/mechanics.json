@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "systems": {
+    "combat": {
+      "mode": "real_time_game",
+      "abstract_damage": true,
+      "animation_events": true,
+      "stamina": true,
+      "durability": true,
+      "friendly_fire": "configurable",
+      "no_magic": true
+    },
+    "equipment": {
+      "start_empty": true,
+      "physical_slots": true,
+      "one_instance_one_owner": true,
+      "container_drop_preserves_contents": true,
+      "quiver_visual_count": "derive from inventory",
+      "two_handed_reserves_both": true
+    },
+    "loot": {
+      "seed": true,
+      "central_and_world": true,
+      "avoid_guaranteed_best_weapon": true,
+      "spawn_by_arena": true,
+      "scarcity_profiles": [
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "survival": {
+      "stats": [
+        "health",
+        "stamina",
+        "hunger",
+        "thirst",
+        "temperature",
+        "fatigue"
+      ],
+      "water_and_food": true,
+      "rest": true,
+      "weather": true
+    },
+    "traversal": {
+      "caves": "continuous",
+      "mountains": "real_elevation",
+      "swim_by_skill": true,
+      "automatic_transitions": true,
+      "npc_same_rules": true
+    },
+    "social": {
+      "trust": true,
+      "memory": true,
+      "alliances": true,
+      "sponsorship": true,
+      "individual_skill": true
+    },
+    "broadcast": {
+      "elimination_once": true,
+      "cannon": true,
+      "night_memorial": true,
+      "automatic_camera": true,
+      "replay": true
+    },
+    "modes": {
+      "sandbox": "one_winner_or_draw",
+      "historical": "scripted exceptions; 74 two victors, 75 interrupted with no victor",
+      "spectator": "all AI",
+      "director": "manage events",
+      "early_games": "era-specific ceremony and presentation"
+    },
+    "selection": {
+      "player_choice": [
+        "male",
+        "female"
+      ],
+      "district": "uniform_1_to_12",
+      "reroll": false,
+      "standard": 24,
+      "special": 48
+    }
+  }
+}

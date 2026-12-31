@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "events": [
+    {
+      "id": "snake_mutts",
+      "description": "Criaturas fictícias",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "blackout",
+      "description": "Iluminação reduzida",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "unsafe_resources",
+      "description": "Recursos fictícios não identificados",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "pollen",
+      "description": "Efeito ambiental fictício",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "mutts",
+      "description": "Criaturas fictícias",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "quake",
+      "description": "Tremor visual e mudança de navegação",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "flood",
+      "description": "Níveis de água variáveis",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "dust",
+      "description": "Visibilidade reduzida",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "collapse",
+      "description": "Bloqueio de caminhos sinalizado",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "fire",
+      "description": "Zona ambiental temporária",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "drought",
+      "description": "Escassez de água",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "tracker_jackers",
+      "description": "Criaturas fictícias",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "clock_cycle",
+      "description": "Agenda por setor",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "center_rotation",
+      "description": "Rotação de orientação do centro",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "cold",
+      "description": "Penalidade de temperatura de jogo",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "whiteout",
+      "description": "Visibilidade reduzida",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "heat",
+      "description": "Penalidade de temperatura de jogo",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "tide",
+      "description": "Variação do nível de água",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "fog",
+      "description": "Visibilidade reduzida",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "steam",
+      "description": "Zona ambiental sinalizada",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "storm",
+      "description": "Clima dinâmico",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "ash",
+      "description": "Partículas e visibilidade",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "lightning",
+      "description": "Evento setorial fictício",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "blood_rain",
+      "description": "Efeito visual setorial",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "toxic_fog",
+      "description": "Efeito de estado fictício",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "monkey_mutts",
+      "description": "Criaturas fictícias",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "wave",
+      "description": "Evento de água setorial",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    },
+    {
+      "id": "jabberjays",
+      "description": "Evento sonoro fictício",
+      "implementation": "engine_system_required",
+      "telegraph": true,
+      "nav_update": true,
+      "log_once": true
+    }
+  ],
+  "director": {
+    "fixed_shrink_default": false,
+    "optional_shrink": true,
+    "seeded": true,
+    "hard_barrier_standard": true,
+    "avoid_unavoidable_events": true,
+    "shared_rules_player_npc": true,
+    "allow_spectator_controls": true
+  }
+}
