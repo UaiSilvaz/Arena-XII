@@ -19,6 +19,10 @@ await page.keyboard.down("w");await page.waitForTimeout(2400);await page.keyboar
 const after=await page.evaluate(()=>window.arenaPreview());assert.ok(Math.hypot(after.x-before.x,after.z-before.z)>.1,"movement failed");
 await page.selectOption("#gender","23");await page.waitForFunction(()=>window.arenaPreview().gender===23);
 await page.click("#weather");await page.waitForFunction(()=>window.arenaPreview().weather===1);
+await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===1);await page.screenshot({path:"arena-demo-third-person.png"});
+await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===2);await page.screenshot({path:"arena-demo-first-person.png"});
+await page.keyboard.press("Space");await page.waitForFunction(()=>window.arenaPreview().jumpY>0,{},{timeout:12000});
+await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===0);
 await page.click("#quality");await page.waitForTimeout(500);await page.screenshot({path:"arena-demo-rain.png"});
 assert.deepEqual(errors,[]);console.log("WebGL smoke test passed",after);
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
