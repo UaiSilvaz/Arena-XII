@@ -229,6 +229,10 @@ export function use(g, p, t) {
   } else if (o.type === 5 || o.type === 6) {
     if (o.type === 6) {
       p.hp = Math.min(100, p.hp + (o.key === "medkit" ? 56 : 32));
+      if (o.key === "medkit") {
+        p.burn = 0;
+        p.poison = 0;
+      }
       p.bleed = 0;
     } else {
       p.food = Math.min(100, p.food + 55);
@@ -243,7 +247,8 @@ export function use(g, p, t) {
   else if (o.key === "tarp" || o.key === "sleeping_bag") {
     p.sleeping = !p.sleeping;
   } else if (o.key === "wire") {
-    g.traps.push({ x: p.x, z: p.z, cave: p.cave, p });
+    g.traps.push({ x: p.x, z: p.z, cave: p.cave, p, electric: p.d === 2 });
+    p.renown += 1;
     consume(p, o);
   } else return say(g, p, "Item de uso passivo ou fora de alcance");
   gesture(g, p, o);
@@ -288,7 +293,9 @@ export function populate(g, pick, rnd) {
     "large_pack",
   ];
   let place = (pt, k) => {
-    spawn(g, pt, k, k === "arrows" ? 8 : 1);
+    const placed = spawn(g, pt, k, k === "arrows" ? 8 : 1);
+    if (k === "food" && Math.hypot(pt.x, pt.z) > 30)
+      placed.unsafe = g.mapId === 2 || Math.sin(pt.x + pt.z) > 0.68;
     if (weapons[k]?.ammo_item) {
       let v = { x: pt.x + 0.72, z: pt.z + 0.4 };
       if (k === "bow") spawn(g, { x: pt.x - 0.62, z: pt.z }, "quiver");

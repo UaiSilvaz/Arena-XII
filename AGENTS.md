@@ -25,3 +25,7 @@ Antes de chamar uma etapa de funcional, testar o fluxo correspondente e atualiza
 
 O projeto está conectado ao GitHub. A publicação de produção acompanha main e serve a lista definida em deploy-site.js. Alterações de terreno devem manter a mesma altura no personagem, sombra, mira, passarela e colisão. O desenho interpola estados em modo local a 1× e restaura as posições antes do próximo passo. Preservar os testes node ridge-test.js e node field-test.js. As capturas com prefixo field são cenas de teste controladas. Usar node offline-qa.js para percorrer a galeria com o teclado e medir quadros em simulação.
 
+
+## Revisão de movimento e largada
+
+Mantenha a travessia sem tecla adicional. T é opcional. Verifique node canopy-test.js e node opening-test.js, além da sequência anterior. O teste de teclado em offline-qa.js posiciona o personagem perto de uma árvore e da boca de uma caverna antes de enviar as direções normais. O Relógio usa 300 s por setor. A imagem de referência fornecida orienta os setores 4 e 11. As mecânicas implementadas e seus limites estão no README e em GAME_DESIGN.md.

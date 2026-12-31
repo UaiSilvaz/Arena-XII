@@ -157,7 +157,16 @@ export function ground(g) {
     disk(x, z, r, g.mapId === 6 ? "#91bfd5" : "#135674");
     disk(x, z, r - 2, g.mapId === 6 ? "#aed3e3" : "#18637e");
     if (g.mapId === 1) {
-      disk(0, 0, 30, "#6d7953");
+      disk(0, 0, 30, "#766949");
+      c.save();
+      c.beginPath();
+      c.arc(0, 0, 30, 0, TAU);
+      c.clip();
+      c.globalAlpha = 0.76;
+      for (let i = -3; i < 3; i++)
+        for (let j = -3; j < 3; j++)
+          c.drawImage(tile(2).image, 10 * i, 10 * j, 10, 10);
+      c.restore();
       c.save();
       for (let k = 0; k < 12; k++) {
         c.rotate(Math.PI / 6);
@@ -173,15 +182,30 @@ export function ground(g) {
     c.fillStyle = g.mapId === 2 ? "#627238" : "#666462";
     c.fillRect(o.x - 5, o.z - 5, 10, 10);
   }
-  for (let j = 0; j < 2500 && g.mapId === 2; j++) {
-    let a = j * 0.4,
-      d = 40 + Math.sin(j * 11) * 13 + (j % 148);
-    disk(Math.sin(a) * d, Math.cos(a) * d, 0.46, j % 2 ? "#efa99b" : "#ffe8a0");
+  for (const p of g.starts) fade(p.x - 0.44, p.z + 0.4, 1.85, "#091825a2");
+  if (g.mapId === 1) {
+    for (let j = 0; j < 1900; j++) {
+      const a = j * 2.4,
+        r = 62.2 + 2.8 * Math.sin(j * 544) ** 2;
+      fade(
+        Math.sin(a) * r,
+        Math.cos(a) * r,
+        1.5,
+        j % 3 ? "#d8cda591" : "#978a6a98",
+      );
+    }
   }
-
-  for (let i = 0; i < 24; i++) {
-    let a = (i * TAU) / 24;
-    fade(Math.sin(a) * 26, Math.cos(a) * 26, 6, "#0d292fe3");
+  if (g.mapId === 2 || g.mapId === 3) {
+    c.save();
+    c.globalAlpha = 0.72;
+    for (let j = 0; j < 28; j++)
+      fade(
+        Math.cos(2.4 * j) * 38,
+        Math.sin(2.4 * j) * 38,
+        11,
+        g.mapId === 2 ? "#99934aab" : "#9375538b",
+      );
+    c.restore();
   }
   for (const m of g.caves) {
     fade(m.x, m.z, 9, "#2e241de6");
@@ -239,7 +263,8 @@ export function ground(g) {
  vec3 cliffB=texture2D(stone,vec2(wp.x-wp.y*.45,terrainPoint.z)*.171).rgb;
  vec3 cliff=mix(cliffA,cliffB,.26+.22*smoothstep(.05,.35,steep));
  vec3 rockLight=cliff*vec3(.86,.91,.95)*vColor.rgb;
- diffuseColor.rgb=mix(diffuseColor.rgb,rockLight,.91*stoneWeight);`,
+ diffuseColor.rgb=mix(diffuseColor.rgb,rockLight,.91*stoneWeight);
+ ${g.mapId === 2 ? "float snow=smoothstep(17.,29.,terrainPoint.z+3.*brush);diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*vec3(.68,.8,.9),snow);diffuseColor.rgb*=vec3(1.16,1.09,.94);" : g.mapId === 3 ? "diffuseColor.rgb=mix(diffuseColor.rgb,soilTile*vec3(1.23,1.07,.93),1.-smoothstep(39.,49.,length(wp)));" : ""}`,
       );
   };
   return m;
@@ -261,6 +286,59 @@ export function plaza(g) {
       c.fillStyle = col;
       c.fill();
     }
+  }
+  // Grounded start fields take their base from the continuous landscape.
+  if (g.mapId <= 3) {
+    const stadium = g.mapId === 3;
+    if (stadium) {
+      circle(27.7, "#b99e7d");
+      c.save();
+      c.beginPath();
+      c.arc(0, 0, 27.7, 0, TAU);
+      c.clip();
+      c.globalAlpha = 0.58;
+      for (let i = -3; i < 3; i++)
+        for (let j = -3; j < 3; j++)
+          c.drawImage(tile(2).image, 10 * i, 10 * j, 10, 10);
+      c.restore();
+      for (let r of [7, 16, 23, 24.9, 27.3]) circle(r, "#fff1c144", 0.21);
+    }
+    for (const p of g.starts)
+      if (g.mapId !== 1) {
+        circle(1.23, "#261b1988", 0, p.x - 0.12, p.z + 0.14);
+        circle(1.3, "#d5bc8542", 0.076, p.x, p.z);
+      }
+    const shade = c.createRadialGradient(
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      g.mapId === 2 ? 9 : 7,
+    );
+    shade.addColorStop(0, "#020919cc");
+    shade.addColorStop(1, "#0c172000");
+    circle(10, shade);
+    c.save();
+    c.rotate(0.88);
+    c.shadowColor = "#090e19";
+    c.shadowBlur = 38;
+    c.fillStyle = "#0e182969";
+    c.beginPath();
+    c.ellipse(0, 4, 4.15, g.mapId === 2 ? 9 : 6, 0, 0, TAU);
+    c.fill();
+    c.restore();
+    if (g.mapId === 2)
+      for (let i = 0; i < 24; i++) {
+        c.rotate(TAU / 24);
+        c.beginPath();
+        c.ellipse(0, 14, 1, 6.6, 0, 0, TAU);
+        c.fillStyle = "#1729158c";
+        c.fill();
+      }
+    const floor = texture(canvas);
+    floor.depthWrite = false;
+    return floor;
   }
   circle(27.7, "#172937");
   c.save();

@@ -25,3 +25,9 @@ Leia também [auditoria](AUDIT.md), [limitações](KNOWN_ISSUES.md) e [direção
 4. Distinguir uma partida que termina do teste de fidelidade de cada região. Registrar capturas, tempo de quadro e casos de colisão para cada arena. Atualizar o manifesto de origem antes de substituir arte.
 5. Manter como propostas futuras a campanha cooperativa de fuga da Capital e as salas com muitos jogadores humanos. Nenhuma delas integra a contagem das 18 arenas desta versão.
 
+
+## Estado após a revisão das largadas
+
+Implementados os quatro centros distintos, as doze passarelas com pedestais aquáticos, as palmeiras, os canteiros, os corredores das arquibancadas e a transição de câmera para a partida. A subida e a descida de árvores funcionam com as direções. O jogo já simula cobertura com lama e folhas, rastros, detecção de ruído, audiência, entrega com paraquedas e circuitos nos pedestais.
+
+Prioridades de acabamento incluem validar mais sementes sob carga, integrar deformação de malha e apoios das mãos, substituir o restante dos planos de vegetação, ramificar as galerias, aprofundar os patrocinadores, as opções de preparo e os terminais do Distrito 3. As arenas extras mencionadas no texto continuam como referências, fora do conjunto jogável de 18.

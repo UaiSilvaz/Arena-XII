@@ -1,3 +1,4 @@
+import { broadcast, expedition } from "./survival.js";
 import events from "./arena_xii_presets_v2/events.json" with { type: "json" };
 import rules from "./arena_xii_presets_v2/match_rules.json" with { type: "json" };
 import systems from "./arena_xii_presets_v2/mechanics.json" with { type: "json" };
@@ -63,6 +64,7 @@ export function configure(g, opt, rnd) {
   g.warnings = [];
   g.climate = "";
   g.nextGift = 70;
+  g.tracks = [];
   g.memorial = [];
   g.record = [];
   g.nextRecord = 0;
@@ -206,12 +208,14 @@ export function direct(g, dt, pick, rnd) {
   }
   if (t > g.weatherUntil) g.climate = "";
   if (g.mapId === 1) {
-    let h = Math.floor(g.progress * 36) % 12;
+    let h = Math.floor(t / 300) % 12;
     if (h !== g.hour) {
       g.hour = h;
       let id =
         clock.known_sector_by_start_hour[h || 12] ||
+        { 4: "jabberjays", 11: "tracker_jackers" }[h] ||
         (!g.historyMode ? pick(["jabberjays", "storm", "fog"]) : null);
+      g.sectorDanger = id;
       if (id) {
         let a = ((h + 0.5) * Math.PI) / 6;
         signal(g, id, { x: Math.sin(a) * 90, z: -Math.cos(a) * 90 }, h);
@@ -239,19 +243,7 @@ export function direct(g, dt, pick, rnd) {
       g.flood = 0;
     }
   }
-  if (t > g.nextGift) {
-    let winner = live.reduce((a, b) =>
-      a.renown + a.kills * 2 > b.renown + b.kills * 2 ? a : b,
-    );
-    let o = spawn(
-      g,
-      winner,
-      winner.hp < 65 ? "medkit" : winner.water < 50 ? "canteen" : "food",
-    );
-    winner.renown -= 5;
-    g.nextGift = t + rnd(78, 119);
-    g.notify("Patrocínio • " + winner.name, { gift: true });
-  }
+  broadcast(g, live, rnd, signal);
   for (let b of g.creatures) {
     b.ttl -= dt;
     b.cd -= dt;
@@ -281,20 +273,28 @@ export function direct(g, dt, pick, rnd) {
         trap,
         live,
         1.5,
-        (p) => p !== trap.p && p.cave === trap.cave,
+        (p) =>
+          p.alive &&
+          p !== trap.p &&
+          (g.friendlyFire || p !== trap.p.ally) &&
+          p.cave === trap.cave,
       );
     if (q) {
       q.root = 3;
+      trap.p.renown += 3;
+      if (trap.electric) g.damage(q, 21, trap.p, "Descarga");
       g.traps.splice(i, 1);
     }
   }
   if (g.dark && !g.night) {
     g.memorial = g.dead.slice(0, g.dead.length - g.lastNight);
     g.lastNight = g.dead.length;
+    g.projectAt = g.time;
   }
   if (!g.dark) g.night = 0;
 }
 export function needs(g, p, dt) {
+  expedition(g, p, dt);
   let climate = g.climate;
   let ambient = p.cave
     ? 16
@@ -312,6 +312,7 @@ export function needs(g, p, dt) {
     p.cave || (p.sleeping && (find(p, "tarp") || find(p, "sleeping_bag")));
   let temp =
     36.6 + (ambient - 20) * 0.124 - p.wet * 1.2 + (p.running ? 0.68 : 0);
+  if (p.d === 11 && temp < 36.6) temp = 36.6 + (temp - 36.6) * 0.54;
   p.temperature += ((shelter ? 36.6 : temp) - p.temperature) * 0.036 * dt;
   p.fatigue = Math.min(
     100,
@@ -349,6 +350,7 @@ export function needs(g, p, dt) {
       p.mass -= i.key === "medkit" ? 0.4 : 0.6;
       p.ally.hp = Math.min(100, p.ally.hp + 30);
       p.ally.bleed = 0;
+      p.renown += 4;
     }
   }
   if (p.ally) p.trust = Math.min(1, p.trust + dt * 0.003);
@@ -365,6 +367,8 @@ export function needs(g, p, dt) {
     sector(p) === g.hour &&
     Math.hypot(p.x, p.z) > 32
   ) {
+    if (g.hour === 4 && Math.hypot(p.x, p.z) > 62)
+      p.fear = Math.min(1, p.fear + 0.04 * dt);
     if (g.hour === 2) p.poison = Math.max(p.poison, 0.25);
     if (g.hour === 1) p.slow = 0.2;
     if (g.hour === 10 && g.surge === "wave") p.en = Math.max(0, p.en - dt * 3);

@@ -9,6 +9,7 @@ import {
   countFor,
   scarcityProfiles,
 } from "./director.js";
+import { gather, fieldAction, breakPact } from "./survival.js";
 import { Room, command } from "./online.js";
 import { seedGame } from "./game.js";
 let room = null;
@@ -115,10 +116,10 @@ function perform(p, a) {
       g.cast(p);
       break;
     case "take":
-      g.take(p, g.nearest(p, g.loot, 2.7));
+      gather(g, p);
       break;
     case "ally": {
-      if (p.ally) g.unlink(p);
+      if (p.ally) breakPact(g, p);
       else {
         let q = g.nearest(p, roster, 7, (q) => q.alive && !q.ally);
         if (q && g.live > 2 && q.trait !== 5) g.link(p, q);
@@ -863,13 +864,6 @@ function notify(msg, e, p) {
   );
   toasts.unshift({ t, p, until: performance.now() + 4600 });
   if (e?.night)
-    for (let q of g.memorial.slice(0, 3))
-      toasts.unshift({
-        p: q,
-        t: "Em memória • " + q.name + " • D" + pad(q.d + 1),
-        until: performance.now() + 8000,
-      });
-  if (e?.night)
     toasts.unshift({
       t:
         "Baixas • " +
@@ -929,6 +923,8 @@ function start(skip = false) {
   speed = 1;
   overview = false;
   count = room || mode || skip ? 3 : countdown;
+  view.intro = 1;
+  g.mined = count === 60 && arenaId !== 3;
   acc = 0;
   paused = false;
   main.innerHTML =
@@ -1007,7 +1003,7 @@ function controls() {
       "</select>" +
       btn("next", "", ChevronRight, "", "Próximo") +
       "</div>"
-    : '<div id="terrainHint"></div><div id="pickup"></div><div class="compact flex" id="ability"></div><div class="flex compact" id="bag"></div><div class="hint hide">J saltar　C agachar　T subir　E coletar　Espaço atacar　X forte　Q esquivar</div>';
+    : '<div id="terrainHint"></div><div id="pickup"></div><div class="compact flex" id="ability"></div><div class="flex compact" id="bag"></div><div class="hint hide">J saltar　C agachar　E coletar　Espaço atacar　X forte　Q esquivar</div>';
   if ($("#watch"))
     $("#watch").onchange = (e) => {
       autoCam = false;
@@ -1129,17 +1125,28 @@ function hud() {
     '<div class="label ' +
     (out ? "red" : "") +
     '">' +
-    (g.time < GRACE
-      ? "Coleta • combate em " + Math.ceil(GRACE - g.time) + " s"
-      : out
-        ? "Volte ao círculo"
-        : g.shrink
-          ? "Barreira • " + Math.round(g.r) + " m"
-          : g.progress > 0.76
-            ? "Caçada final • siga para o centro"
-            : (g.dark ? "Noite" : "Dia") +
-              " • " +
-              (g.climate ? eventNames[g.climate] : g.arena.name)) +
+    (count > 0
+      ? g.mined
+        ? "Minas ativas • aguarde o gongo"
+        : "Aguarde o gongo"
+      : g.mapId === 1 && g.hour >= 0 && g.time >= GRACE
+        ? "Setor " +
+          (g.hour || 12) +
+          " • " +
+          (eventNames[g.sectorDanger] || "Desconhecido") +
+          " • " +
+          time(300 - (g.time % 300))
+        : g.time < GRACE
+          ? "Coleta • combate em " + Math.ceil(GRACE - g.time) + " s"
+          : out
+            ? "Volte ao círculo"
+            : g.shrink
+              ? "Barreira • " + Math.round(g.r) + " m"
+              : g.progress > 0.76
+                ? "Caçada final • siga para o centro"
+                : (g.dark ? "Noite" : "Dia") +
+                  " • " +
+                  (g.climate ? eventNames[g.climate] : g.arena.name)) +
     "</div>";
   $(".stats").innerHTML =
     '<div class="flex">' +
@@ -1179,6 +1186,11 @@ function hud() {
       "% • " +
       p.mass.toFixed(1) +
       " kg</small>") +
+    '<div class="audience">Audiência <meter min="0" max="30" value="' +
+    p.renown +
+    '"></meter> ' +
+    Math.round(p.renown) +
+    "</div>" +
     (p.ally ? "<div>Aliado • " + p.ally.name + "</div>" : "");
   if (!spectator()) {
     update(
@@ -1186,7 +1198,7 @@ function hud() {
       btn(
         "skill",
         "R • " +
-          skills[p.d][0] +
+          (p.charged ? "Armar descarga" : skills[p.d][0]) +
           (p.skill > 0 ? " • " + Math.ceil(p.skill) + " s" : ""),
         Crosshair,
         p.skill > 0 ? "" : "gold",
@@ -1199,36 +1211,54 @@ function hud() {
       2.8,
       (o) => o.type === "pine",
     );
-    const hint = p.struggle
-      ? "Volte à margem!"
-      : p.burn > 0
-        ? "Em chamas • entre na água"
-        : p.bleed > 0
-          ? "Sangramento • 3 para curativo"
-          : p.swim
-            ? "Nadando • observe o fôlego"
-            : p.tree
-              ? "T • Descer da árvore"
-              : p.sleeping
-                ? "V • levantar"
-                : p.cave
-                  ? "Túnel • caminhe até uma saída"
-                  : p.scramble
-                    ? "Escalando"
-                    : pine
-                      ? "T • Subir na árvore"
-                      : p.bush && !p.crouch
-                        ? "C • Esconder-se"
-                        : p.water < 22
-                          ? "Sede • procure um rio"
-                          : p.food < 22
-                            ? "Fome • procure ração"
-                            : "";
+    const hint =
+      count > 0
+        ? ""
+        : p.concealed
+          ? "Camuflado • fique imóvel"
+          : p.raw && !p.swim
+            ? "Água imprópria • 1 para beber por sua conta"
+            : p.struggle
+              ? "Volte à margem!"
+              : p.burn > 0
+                ? "Em chamas • entre na água"
+                : p.bleed > 0
+                  ? "Sangramento • 3 para curativo"
+                  : p.swim
+                    ? "Nadando • observe o fôlego"
+                    : p.tree
+                      ? "Afaste-se do tronco para descer"
+                      : p.sleeping
+                        ? "V • levantar"
+                        : p.cave
+                          ? "Galeria • siga a passagem"
+                          : p.scramble
+                            ? "Escalando"
+                            : pine
+                              ? "Caminhe contra o tronco para subir"
+                              : p.bush && !p.crouch
+                                ? "C • Esconder-se"
+                                : p.water < 22
+                                  ? "Sede • procure um rio"
+                                  : p.food < 22
+                                    ? "Fome • procure ração"
+                                    : "";
     update("#terrainHint", hint ? '<div class="hint">' + hint + "</div>" : "");
     let l = g.nearest(p, g.loot, 2.7);
     update(
       "#pickup",
-      l ? btn("take", "E • " + I.info(l).name, null, "gold") : "",
+      l
+        ? btn(
+            "take",
+            "E • " +
+              I.info(l).name +
+              (p.d === 10 && l.unsafe ? " • TÓXICO" : ""),
+            null,
+            "gold",
+          )
+        : fieldAction(g, p)
+          ? btn("take", "E • " + fieldAction(g, p), null, "gold")
+          : "",
     );
     update(
       "#bag",
@@ -1274,6 +1304,15 @@ function loop(now) {
       dodge: k.KeyQ,
       dive: k.KeyB,
     };
+    if (
+      count > 0 &&
+      selected?.alive &&
+      g.mined &&
+      !modal.open &&
+      (input.x || input.z)
+    ) {
+      g.damage(selected, 9999, null, "Mina do pedestal");
+    }
     simulate(modal.open ? {} : input, dt);
     if (g.outcome) {
       finish();
@@ -1285,7 +1324,15 @@ function loop(now) {
         focus =
           roster.find((p) => p.alive && p.d === selected.d) ||
           roster.find((p) => p.alive);
-      if (spectator()) controls();
+      if (spectator()) {
+        const watch = $("#watch");
+        if (!watch) controls();
+        else {
+          for (const opt of Array.from(watch.options))
+            if (!roster[+opt.value].alive) opt.remove();
+          watch.value = focus.id;
+        }
+      }
       if (killed)
         pop(
           selected.id % 2 ? "Você foi eliminada" : "Você foi eliminado",
@@ -1317,14 +1364,27 @@ function loop(now) {
         )[0];
       if (primary && primary !== focus) {
         focus = primary;
-        controls();
+        if ($("#watch")) $("#watch").value = focus.id;
       }
     }
-    view.smoothFrame(
-      focus,
-      overview,
-      !room && speed === 1 ? Math.min(1, Math.max(0, acc * 30)) : 1,
-    );
+    const wide = Math.max(0, Math.min(1, (count - 0.1) / 2.3));
+    view.intro = wide * wide * (3 - 2 * wide);
+    // The countdown tableau is motionless until the dolly starts. The HUD
+    // and network keep ticking even while the GPU retains a single frame.
+    if (
+      view.intro !== 1 ||
+      view.countFocus !== focus ||
+      view.countOverview !== overview ||
+      view.ov.width !== innerWidth ||
+      view.ov.height !== innerHeight
+    )
+      view.smoothFrame(
+        focus,
+        overview,
+        !room && speed === 1 ? Math.min(1, Math.max(0, acc * 30)) : 1,
+      );
+    view.countFocus = view.intro === 1 ? focus : null;
+    view.countOverview = overview;
     if (!paused) sceneSound(g, focus);
     if (now - hudTime > 110 || before !== g.live) {
       hudTime = now;
@@ -1630,11 +1690,11 @@ function act(a) {
       }
       break;
     case "take":
-      if (p?.alive && count <= 0) g.take(p, g.nearest(p, g.loot, 2.7));
+      if (p?.alive && count <= 0) gather(g, p);
       break;
     case "ally":
       if (!p?.alive || count > 0) break;
-      if (p.ally) g.unlink(p);
+      if (p.ally) breakPact(g, p);
       else {
         let q = g.nearest(p, roster, 7, (q) => q.alive && !q.ally);
         if (q && g.live > 2 && q.trait !== 5) g.link(p, q);

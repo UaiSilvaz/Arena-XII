@@ -236,12 +236,12 @@ export function addBiomes(v, g) {
       z = rand() * 482 - 241;
     let d = Math.hypot(x, z);
     if (
-      d < 30 ||
+      d < (g.mapId === 1 ? 65 : g.mapId === 3 ? 48 : 30) ||
       d > 243 ||
       g.region({ x, z }) === "Rio" ||
       g.river({ x, z }, 4.7) ||
       onBridge(g, { x, z }, 1.45) ||
-      g.caves.some((o) => Math.hypot(o.x - x, o.z - z) < 6)
+      g.tunnels.some((t) => Math.abs(t.x - x) < 9 && Math.abs(t.z - z) < 28)
     )
       continue;
     const key = Math.floor(x / 39) + Math.floor(z / 39) * 50;

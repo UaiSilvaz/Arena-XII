@@ -1,3 +1,4 @@
+import { onBridge } from "./land.js";
 import { R, TAU, dist, rnd, pick, origin } from "./game.js";
 export const arenas = [
   {
@@ -108,7 +109,10 @@ function spot(min, max) {
 export function features(g) {
   function add(o) {
     if (
-      g.caves.some((q) => dist(q, o) < 6) ||
+      (g.mapId === 1 && dist(origin, o) < 66) ||
+      (g.mapId === 3 && dist(origin, o) < 49) ||
+      onBridge(g, o, o.r + 1) ||
+      g.caves.some((q) => dist(q, o) < 7.5) ||
       g.river(o, 2) ||
       g.block(o, o.r + 0.05)
     )
@@ -154,6 +158,16 @@ export function features(g) {
           });
       }
     }
+  if (g.mapId === 1) {
+    for (let j = 0; j < 195; j++) {
+      const a = (TAU * j) / 195,
+        r = 69 + 9 * Math.sin(43 * j) ** 2;
+      if (Math.abs(Math.sin(6 * a)) * r > 21)
+        add({ x: r * Math.sin(a), z: r * Math.cos(a), type: "pine", r: 0.89 });
+    }
+    return;
+  }
+  if (g.mapId === 3) return;
   for (let i = 0; i < 12; i++) {
     let a = (i * TAU) / 12 + 0.13;
     add({ x: Math.sin(a) * 33, z: Math.cos(a) * 33, r: 0.9, type: "pine" });
@@ -221,27 +235,68 @@ export const actions = {
     p.en -= 18;
     p.crouch = false;
   },
-  climb(p) {
+  // A sustained push into the trunk grabs it. Glancing blows slide past.
+  grip(p, dx, dz, dt) {
+    const mag = Math.hypot(dx, dz);
+    if (p.tree) {
+      const x = p.tree.x - p.x,
+        z = p.tree.z - p.z;
+      if (mag && x * dx + z * dz < 0.18 * mag * Math.hypot(x, z)) this.climb(p);
+      return;
+    }
+    if (
+      !mag ||
+      p.crouch ||
+      p.dash > 0 ||
+      p.jump > 0 ||
+      p.cave ||
+      p.swim ||
+      p.root > 0 ||
+      p.stagger > 0 ||
+      p.lift > 0 ||
+      p.en < 20 ||
+      p.releaseUntil > this.time
+    ) {
+      p.grasp = 0;
+      return;
+    }
+    const tree = this.grid.get(this.cell(p))?.find((o) => {
+      if (o.type !== "pine") return false;
+      const x = o.x - p.x,
+        z = o.z - p.z,
+        d = Math.hypot(x, z);
+      return d < o.r + 0.57 && dx * x + dz * z > 0.87 * d * mag;
+    });
+    p.grasp = tree ? (tree === p.gripTarget ? p.grasp : 0) + dt : 0;
+    p.gripTarget = tree;
+    if (p.grasp >= 0.14) this.climb(p, tree);
+  },
+  climb(p, contact) {
     if (p.cave) return;
     if (p.tree) {
+      p.releaseUntil = this.time + 0.68;
       p.tree = null;
       return;
     }
-    const tree = this.nearest(
-      p,
-      this.grid.get(this.cell(p)) || [],
-      2.8,
-      (o) => o.type === "pine",
-    );
+    const tree =
+      contact ||
+      this.nearest(
+        p,
+        this.grid.get(this.cell(p)) || [],
+        2.8,
+        (o) => o.type === "pine",
+      );
     if (!tree || p.en < 20 || p.swim || p.jump > 0 || p.root > 0) {
       if (p === (this.local || this.human))
         this.notify("Aproxime-se de uma árvore com 20 de fôlego");
       return;
     }
     p.tree = tree;
-    p.en -= 15;
+    p.grasp = 0;
+    p.en -= p.d === 10 ? 8 : 15;
     p.crouch = false;
     p.vx = p.vz = 0;
+    if (contact) return;
     let a = Math.atan2(p.x - tree.x, p.z - tree.z);
     p.x = tree.x + Math.sin(a) * (tree.r + 0.45);
     p.z = tree.z + Math.cos(a) * (tree.r + 0.45);
@@ -274,7 +329,17 @@ export const actions = {
     p.jumpLock -= dt;
     p.tunnelCD -= dt;
     if (p.tree && p.en <= 0) p.tree = null;
-    p.lift = Math.min(3.55, Math.max(0, p.lift + dt * (p.tree ? 3.7 : -6.5)));
+    p.lift = Math.min(
+      3.55,
+      Math.max(
+        0,
+        p.lift +
+          dt *
+            (p.tree
+              ? 3.03 + 0.98 * p.apt.climb_skill + (p.d === 10 ? 0.92 : 0)
+              : -5.75),
+      ),
+    );
     p.height =
       p.lift +
       (p.jump > 0 ? (1.68 * 4 * p.jump * (0.72 - p.jump)) / (0.72 * 0.72) : 0);

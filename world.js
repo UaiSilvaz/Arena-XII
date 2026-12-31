@@ -1,3 +1,6 @@
+import { tropical } from "./palms.js";
+import { traceFX } from "./survival.js";
+import { passage } from "./grotto.js";
 import { atmosphere } from "./gallery.js";
 import { combatOverlay } from "./combat.js";
 import { model } from "./gear.js";
@@ -136,9 +139,10 @@ export class View {
             : kind
               ? 1
               : pick([0, 2, 5]);
-      trees.push({ x, z, h: h * 1.06, tile });
+      trees.push({ x, z, h: Math.max(6.2, h * 1.06), tile });
     }
     for (let { x, z, r, type } of g.objects) {
+      if (tropical(g, { x, z, type })) continue;
       if (type === "pine")
         tree(x, z, r * rnd(5.7, 9.7), Math.sin(z * 0.1 + x * 0.08) > 0.05);
       else
@@ -195,32 +199,6 @@ export class View {
           i,
         );
       }
-    for (let i = 0; i < g.players.length; i++) {
-      let a = ((i + 0.5) * TAU) / g.players.length,
-        x = Math.sin(a) * 27,
-        z = Math.cos(a) * 27;
-      for (let [y, w, h, col] of [
-        [0.24, 1.7, 0.48, "#283b48"],
-        [0.52, 1.47, 0.16, "#d79b55"],
-        [1.79, 1.28, 2.4, "#324457"],
-        [3.06, 1.39, 0.22, "#b6986e"],
-        [3.33, 1, 0.33, "#527585"],
-        [3.56, 1, 0.12, "#ffcb61"],
-      ])
-        put(box, col, x, y, z, w, h, w, a);
-      for (let sign of [-1, 1])
-        put(
-          box,
-          "#ab2932",
-          x + Math.sin(a) * 0.66 * sign,
-          1.97,
-          z + Math.cos(a) * 0.66 * sign,
-          0.84,
-          1.94,
-          0.07,
-          a,
-        );
-    }
     for (let i = 0; i < 288; i++) {
       let a = (i * TAU) / 288,
         x = Math.sin(a),
@@ -332,12 +310,7 @@ export class View {
       for (let i = 0; i < g.players.length; i++) {
         let p = g.players[i],
           q = this.previous[i];
-        if (
-          !p.alive ||
-          !q ||
-          q[6] !== p.cave ||
-          Math.abs(q[0] - p.x) + Math.abs(q[1] - p.z) > 1.5
-        )
+        if (!p.alive || !q || Math.abs(q[0] - p.x) + Math.abs(q[1] - p.z) > 1.5)
           continue;
         old.push([p, p.x, p.z, p.alt, p.step, p.height, p.lift]);
         p.x = q[0] + (p.x - q[0]) * alpha;
@@ -382,16 +355,30 @@ export class View {
       renderer.setSize(w, h, false);
     }
     const room = overview ? null : f.cave;
+    const { chamber, depth } = passage(g, f, overview);
+    this.openRoom = chamber;
+    this.cut.x = depth;
+    let dusk = chamber
+      ? Math.max(0, Math.min(1, (25.7 - Math.abs(chamber.z - f.z)) / 9))
+      : 0;
+    this.dusk = dusk = dusk * dusk * (3 - 2 * dusk) * depth;
+    const reveal = overview ? 0 : this.intro || 0;
     let span = overview
         ? Math.max(512, (545 * h) / w)
-        : room
-          ? Math.min(20, this.zoom)
-          : this.zoom,
+        : this.zoom -
+          Math.max(0, this.zoom - 20) * dusk +
+          reveal *
+            ((g.mapId === 1 ? 104 : 59) * Math.max(1, (1.52 * h) / w) -
+              this.zoom),
       scale = h / span;
     this.scale = scale;
     this.focus = overview ? origin : f;
     let { x, z } = this.focus;
-    if (!overview) z -= 1.55 + f.lift + (f.alt || 0);
+    if (!overview) {
+      z -= 1.55 + f.lift + (f.alt || 0);
+      x *= 1 - reveal;
+      z *= 1 - reveal;
+    }
 
     if (g.climate === "quake" && !overview) x += Math.sin(80 * g.time) * 0.085;
     let X = (p) => w / 2 + (p.x - x) * scale,
@@ -429,28 +416,34 @@ export class View {
     cam.top = span / 2;
     cam.bottom = -span / 2;
     cam.updateProjectionMatrix();
-    this.sun.intensity = room ? 0.52 : g.dark ? 0.28 : 2.1;
-    this.light.color.set(room ? "#b4c9df" : g.dark ? "#a5bcee" : "#fff4df");
-    this.light.intensity = room ? 1.12 : 2.33;
+    this.sun.intensity = (g.dark ? 0.28 : 2.1) * (1 - dusk) + 0.52 * dusk;
+    this.light.color
+      .set(g.dark ? "#a5bcee" : "#fff4df")
+      .lerp(new T.Color("#b4c9df"), dusk);
+    this.light.intensity = 2.33 - 1.21 * dusk;
     this.wall.position.set(g.center.x, 2, g.center.z);
     this.wall.scale.set(g.r, 1, g.r);
     this.edge.position.set(g.center.x, 0.05, g.center.z);
     this.edge.scale.setScalar(g.r);
+    this.palmEye?.set(f.x, (f.alt || 0) + f.lift + 1.15, f.z);
     sceneFrame(this, g, f, room, overview, X, Y, w, h);
 
     let dt = Math.min(0.1, g.time - (this.tPrev || 0));
     this.tPrev = g.time;
-    const visible = (p) =>
-      overview ||
-      (p.cave?.id === room?.id && (p === f || g.human !== f || g.canSee(f, p)));
-    g.players.forEach((p, i) => {
-      let a = this.actors[i];
-      a.root.visible =
+    // A single line-of-sight check per on-screen player, shared by HUD and canopy.
+    const visiblePlayers = g.players.filter(
+      (p) =>
         p.alive &&
-        visible(p) &&
-        !overview &&
-        Math.abs(X(p) - w / 2) < w / 2 + 120 &&
-        Math.abs(Y(p) - h / 2) < h / 2 + 120;
+        (overview ||
+          (p.cave?.id === room?.id &&
+            Math.abs(X(p) - w / 2) < w / 2 + 120 &&
+            Math.abs(Y(p) - h / 2) < h / 2 + 120 &&
+            (reveal > 0.01 || p === f || g.human !== f || g.canSee(f, p)))),
+    );
+    const visible = (p) => visiblePlayers.includes(p);
+    g.players.forEach((p, i) => {
+      const a = this.actors[i];
+      a.root.visible = !overview && visible(p);
       if (!a.root.visible) return;
       a.ring.visible = p === f;
       animate(a, p, g.time, Math.max(0, dt));
@@ -494,11 +487,12 @@ export class View {
     renderer.render(this.scene, cam);
     c.clearRect(0, 0, w, h);
     c.textAlign = "center";
-    if (room) {
+    if (chamber) {
+      c.globalAlpha = dusk;
       const fade = c.createLinearGradient(
-        X(room) - 12 * scale,
+        X(chamber) - 12 * scale,
         0,
-        X(room) + 12 * scale,
+        X(chamber) + 12 * scale,
         0,
       );
       for (const [at, color] of [
@@ -512,7 +506,9 @@ export class View {
         fade.addColorStop(at, color);
       c.fillStyle = fade;
       c.fillRect(0, 0, w, h);
+      c.globalAlpha = 1;
     }
+    if (!room && !overview && !reveal) traceFX(c, g, f, X, Y, scale, w, h);
     const wilderness = document.querySelector("#wildlife");
     for (let p of g.players)
       if (p.alive && p.swim && visible(p) && !overview) {
@@ -538,16 +534,18 @@ export class View {
         this.trees.push({ ...o, kind: "rock", tile: 0, h: o.r * 2.95 });
       this.rubbleCount = g.rubble.length;
     }
+    const lookX = X(f),
+      lookY = Y(f) - scale * (f.height + 1.23) * 0.707;
     let atlas = this.atlas;
-    for (let t of room ? [] : this.trees) {
+    for (let t of dusk >= 1 ? [] : this.trees) {
       if (t.overviewOnly && !overview) continue;
+      if (Math.abs(t.x - x) > w / (2 * scale) + t.h) continue;
       let px = X(t),
         py = Y(t),
         size = t.h * scale;
       if (px < -size || py < -size || px > w + size || py > h + size) continue;
       if (!overview) {
-        let near = g.players.some((p) => {
-          if (!p.alive || !visible(p)) return false;
+        let near = visiblePlayers.some((p) => {
           let dy = py - Y(p) + scale * (p.height + 1.24) * 0.707;
           return (
             Math.abs(X(p) - px) < size * 0.46 + scale * 0.62 &&
@@ -567,12 +565,62 @@ export class View {
           )
         )
           near = true;
-        c.globalAlpha = near ? (t.kind === "bush" ? 0.32 : 0.18) : 1;
+        const opacity = near ? (t.kind === "bush" ? 0.32 : 0.18) : 1;
+        t.alpha =
+          (t.alpha ?? opacity) +
+          (opacity - (t.alpha ?? opacity)) *
+            (1 - Math.exp(-18 * Math.max(0, dt)));
+        c.globalAlpha = t.alpha * (1 - dusk);
       }
       atlas = t.kind ? wilderness : this.atlas;
       let cols = t.kind ? 2 : 3;
       let srcW = atlas.naturalWidth / cols,
         srcH = atlas.naturalHeight / 2;
+      if (
+        !overview &&
+        !t.kind &&
+        c.globalAlpha < 0.97 &&
+        !chamber &&
+        Math.abs(px - lookX) < size * 0.51 + scale &&
+        py > lookY - scale &&
+        py < lookY + size + scale
+      ) {
+        // Keep the crown and trunk intact. Only fade the foliage over the body.
+        const canvas = (this.mask ??= document.createElement("canvas"));
+        if (!canvas.width || canvas.width !== 384) {
+          canvas.width = canvas.height = 384;
+        }
+        const mc = canvas.getContext("2d");
+        mc.clearRect(0, 0, 384, 384);
+        mc.drawImage(
+          atlas,
+          (t.tile % cols) * srcW + 3,
+          Math.floor(t.tile / cols) * srcH + 3,
+          srcW - 6,
+          srcH - 6,
+          0,
+          0,
+          384,
+          384,
+        );
+        const cx = ((lookX - px) * 384) / size + 192,
+          cy = ((lookY - py) * 384) / size + 384 * 0.92;
+        mc.save();
+        mc.translate(cx, cy);
+        mc.scale(0.72, 1);
+        const r = (384 * 1.88) / t.h,
+          mask = mc.createRadialGradient(0, 0, r * 0.51, 0, 0, r);
+        mask.addColorStop(0, "#000");
+        mask.addColorStop(1, "#0000");
+        mc.globalCompositeOperation = "destination-out";
+        mc.globalAlpha = 1 - c.globalAlpha;
+        mc.fillStyle = mask;
+        mc.fillRect(-r, -r, 2 * r, 2 * r);
+        mc.restore();
+        c.globalAlpha = 1;
+        c.drawImage(canvas, px - size / 2, py - size * 0.92, size, size);
+        continue;
+      }
       c.drawImage(
         atlas,
         (t.tile % cols) * srcW + 3,
@@ -595,7 +643,59 @@ export class View {
       c.fillStyle = col;
       c.fillText(txt, x, y);
     }
-    if (!overview) atmosphere(c, g, f, room, w, h, X, Y, scale);
+    if (
+      !overview &&
+      g.dark &&
+      g.memorial?.length &&
+      g.time >= g.projectAt &&
+      g.time - g.projectAt < g.memorial.length * 2.5
+    ) {
+      const phase = (g.time - g.projectAt) / 2.5;
+      const person = g.memorial[Math.floor(phase)];
+      c.save();
+      c.globalAlpha = Math.min(1, Math.sin((phase % 1) * Math.PI) * 2) * 0.8;
+      const face = person.face % 24;
+      const source = document.querySelector(
+        person.face >= 24 ? "#extra" : "#portraitAtlas",
+      );
+      const sw = source.naturalWidth / 6,
+        sh = source.naturalHeight / 4;
+      const r = Math.min(92, h * 0.116);
+      const grad = c.createRadialGradient(
+        w / 2,
+        92 + r * 0.5,
+        0,
+        w / 2,
+        92 + r * 0.5,
+        r * 1.22,
+      );
+      grad.addColorStop(0, "#7eccffca");
+      grad.addColorStop(1, "#5288b000");
+      c.fillStyle = grad;
+      c.fillRect(w / 2 - r * 1.25, 44, r * 2.5, r * 2);
+      c.globalCompositeOperation = "screen";
+      c.drawImage(
+        source,
+        (face % 6) * sw,
+        Math.floor(face / 6) * sh,
+        sw,
+        sh,
+        w / 2 - r * 0.5,
+        86,
+        r,
+        r,
+      );
+      c.globalCompositeOperation = "source-over";
+      label(
+        person.name + " · D" + (person.d + 1),
+        w * 0.5,
+        105 + r,
+        "#cdefff",
+        16,
+      );
+      c.restore();
+    }
+    if (!overview && !reveal) atmosphere(c, g, f, room, w, h, X, Y, scale);
     weatherFX(c, g, f, room, w, h, X, Y, scale);
     if (room)
       for (let sign of [-1, 1]) {
@@ -637,15 +737,6 @@ export class View {
         c.fillStyle = a;
         c.fillRect(x - r, y - r, 2 * r, 2 * r);
       };
-      if (!room)
-        for (let i = 0; i < g.players.length; i++) {
-          let a = ((i + 0.5) * TAU) / g.players.length,
-            p = { x: Math.sin(a) * 27, z: Math.cos(a) * 27 },
-            px = X(p),
-            py = Y(p) - scale * 2.06;
-          glow(px, py, scale * 1.6, "#ff992b99");
-          glow(px, py, 0.45 * scale, "#ffeb97");
-        }
       for (let o of room ? [] : g.zones)
         if (o.type === "Lava" && dist(f, o) < o.r + span * 2) {
           for (let i = 0; i < 80; i++) {
@@ -666,10 +757,20 @@ export class View {
         }
       for (let r of room ? [] : g.rivers) {
         let v0 = z * g.cos - x * g.sin;
+        if (
+          Math.abs(r.sign * r.offset - (x * g.cos + z * g.sin)) >
+          26 + r.width + Math.hypot(w, h) / (1.3 * scale)
+        )
+          continue;
         for (let i = -70; i <= 70; i++) {
           let v = v0 + i * 0.5 + ((g.time * 1.8) % 1),
             pt = g.world(g.channel(r, v) + Math.sin(i * 7) * r.width * 0.94, v);
-          if (g.river(pt) !== "Rio" || dist(pt, origin) > R) continue;
+          if (
+            Math.abs(X(pt) - w / 2) > w / 2 + 10 ||
+            g.river(pt) !== "Rio" ||
+            dist(pt, origin) > R
+          )
+            continue;
           c.fillStyle = "#9cf5ff73";
           c.fillRect(X(pt), Y(pt), scale * 0.32, 1.35);
         }
@@ -769,7 +870,7 @@ export class View {
       for (let l of g.loot)
         if (
           l.room === room?.id &&
-          dist(l, f) < 4.4 &&
+          dist(l, f) < (f.d === 10 && l.type === 5 ? 18 : 4.4) &&
           !g.players.some(
             (p) =>
               p.alive &&
@@ -781,7 +882,17 @@ export class View {
           Math.abs(X(l) - w / 2) < w / 2 + 10 &&
           Math.abs(Y(l) - h / 2) < h / 2 + 20
         )
-          label(info(l).name, X(l), Y(l) - 0.62 * scale, "#ffe8ac", 13);
+          label(
+            f.d === 10 && l.type === 5
+              ? l.unsafe
+                ? "TÓXICO"
+                : "Comestível"
+              : info(l).name,
+            X(l),
+            Y(l) - 0.62 * scale,
+            f.d === 10 && l.unsafe ? "#ff836b" : "#ffe8ac",
+            13,
+          );
     for (let d of room ? [] : g.drones) {
       let x = X(d),
         y = Y(d) - scale * (1.75 + 0.12 * Math.sin(g.time * 4));
@@ -856,7 +967,7 @@ export class View {
       c.fillStyle = fog;
       c.fillRect(0, 0, w, h);
     }
-    for (let swarm of room ? [] : g.swarms) {
+    for (let swarm of room || reveal ? [] : g.swarms) {
       if (overview) {
         label("✦", X(swarm), Y(swarm), "#ff7432", 15);
         continue;
@@ -925,6 +1036,7 @@ export class View {
             label("D" + (p.d + 1), px, py - 9, col);
           continue;
         }
+        if (reveal > 0.1 && p !== f) continue;
         py -= p.height * scale * 0.707;
         if (p.burn > 0)
           for (let i = 0; i < 14; i++) {

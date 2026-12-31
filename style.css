@@ -1020,3 +1020,45 @@ dialog:has(.studio) {
 footer .gold svg {
   color: inherit;
 }
+.hud:not(:has(#watch)):has(.mid:not(:empty)) .bc,
+.hud:not(:has(#watch)):has(.mid:not(:empty)) .br {
+  visibility: hidden;
+}
+.hud .mid:not(:empty) {
+  top: 76px;
+  font: 38px Cond;
+  letter-spacing: 0.06em;
+  color: #f5ca80;
+  padding: 0.1em 0.45em;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #070c11bc 30%,
+    #070c11bc 70%,
+    transparent
+  );
+  min-width: 3.3em;
+}
+.audience {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font: 14px Cond;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fed28b;
+  margin-top: 0.4em;
+}
+.audience meter {
+  flex: 1;
+  height: 0.62em;
+  min-width: 48px;
+}
+.audience meter::-webkit-meter-bar {
+  background: #454239;
+  border: none;
+  border-radius: 0;
+}
+.audience meter::-webkit-meter-optimum-value {
+  background: #fec477;
+}

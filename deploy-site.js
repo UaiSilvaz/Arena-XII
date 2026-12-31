@@ -10,6 +10,6 @@ writeFileSync(
   "dist/version.json",
   JSON.stringify({
     commit: process.env.VERCEL_GIT_COMMIT_SHA || "local",
-    release: "2026.12-ridge",
+    release: "2026.12-canopy",
   }),
 );

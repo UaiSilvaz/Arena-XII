@@ -4,16 +4,16 @@
 
 ## Primeira partida
 
-Escolha **Universo Infinito** para disputar uma vitória individual ou **Histórico** para seguir os finais especiais. Comece na Floresta temperada. Selecione o corpo, participe da Colheita e confira a técnica do distrito sorteado. Durante a preparação, escolha o treino e explore a entrevista. A largada pode ser abreviada.
+Escolha **Universo Infinito** para disputar uma vitória individual ou **Histórico** para seguir os finais especiais. Comece na Floresta temperada. Selecione o corpo, participe da Colheita e confira a técnica do distrito sorteado. Durante a preparação, escolha o treino e explore a entrevista. Na largada individual completa, aguarde o gongo durante os 60 segundos. Mover-se antes do sinal detona a mina nas arenas com plataformas armadas. A 10ª edição, a opção de pular a contagem e o duelo dispensam essa penalidade.
 
 Em Configurações, ajuste a escassez e o dano entre aliados. No duelo, prevalecem as opções do anfitrião.
 
-Você entra sem equipamentos. Aproveite os primeiros 18 segundos de trégua para pegar suprimentos, ou saia do centro e procure abrigo. Leve munição compatível com a arma. Um recipiente aumenta a carga disponível, e o peso influencia a travessia. A mochila solta leva o conteúdo junto. Beba na margem. Evite nadar com carga ou sem aptidão. Entre nas cavernas caminhando em direção à abertura. Continue pela galeria para sair do outro lado.
+Você entra sem equipamentos. Aproveite os primeiros 18 segundos de trégua para pegar suprimentos, ou saia do centro e procure abrigo. Leve munição compatível com a arma. Um recipiente aumenta a carga disponível, e o peso influencia a travessia. A mochila solta leva o conteúdo junto. Confira se a água é potável antes de beber. Evite nadar com carga ou sem aptidão. Entre nas cavernas caminhando em direção à abertura. Continue pela galeria para sair do outro lado.
 
 | Tecla ou botão | Ação |
 |---|---|
 | WASD ou setas, Shift, Q | Andar, correr, esquivar |
-| J, C, T | Saltar, agachar, subir ou descer da árvore |
+| J, C | Saltar, agachar |
 | V, B | Descansar, mergulhar como especialista do Distrito 4 |
 | E, I | Coletar, inspecionar e gerenciar inventário |
 | 1, 2, 3 | Água, alimento, curativo |
@@ -22,6 +22,15 @@ Você entra sem equipamentos. Aproveite os primeiros 18 segundos de trégua para
 | F, R | Propor ou encerrar aliança, técnica distrital |
 | M, Tab, Esc | Mapa, transmissão, pausa ou voltar |
 | Roda do mouse | Zoom |
+
+### Travessia e sobrevivência
+
+- Com pelo menos 20 de fôlego, mantenha a direção contra o tronco por um instante. Solte a direção para ficar na árvore. Afaste-se para descer. T continua como atalho. Encostas, cavernas e água respondem ao deslocamento.
+- Na 75ª, caminhe para a passarela lateral mais próxima. Atravessar o lago em linha reta é arriscado. Os setores mudam a cada cinco minutos de simulação em velocidade normal. A duração escolhida e o fim da partida podem encerrar o ciclo mais cedo.
+- O Distrito 3 usa R perto de um pedestal disponível para recuperar um circuito e R de novo para montar a armadilha. O Distrito 4 pesca à mão com E em água rasa quando precisa de alimento. O Distrito 11 vê os avisos de comida contaminada a até 18 metros. O Distrito 12 aguenta melhor o frio e a fome, mas perde fôlego rapidamente na água funda.
+- Se E indicar um objeto, a coleta tem prioridade. Para se camuflar, agache-se junto a um arbusto, cobertura ou margem rasa e use E quando a ação aparecer. Fique imóvel perto da cobertura. Correr ou nadar desfaz a pintura. Corridas deixam rastros e podem espantar aves.
+- Correntes de água doce seguras recuperam hidratação automaticamente. No lago contaminado, use tocha e cantil na margem para tratar a água. Na 50ª, procure suprimentos ou use o extrator em uma árvore. Sem água limpa, 1 permite arriscar um gole de água imprópria.
+- Combate, resgates e armadilhas aumentam a audiência. A pontuação cai se você permanecer oculto e imóvel por muito tempo. Aguarde a descida do paraquedas e colete a entrega com E.
 
 **Combate.** Três golpes corpo a corpo consecutivos que acertam o alvo geram um finalizador. Com o botão direito, aponte para quem está atacando. Defenda no instante anterior ao impacto para aparar o golpe. Pressione Espaço durante a janela do contra-ataque. Um golpe forte pode romper a guarda quando falta fôlego. Q permite cancelar a preparação com uma esquiva quando há energia suficiente.
 
@@ -41,6 +50,8 @@ npm run build
 python arena_xii_presets_v2/validar_v2.py
 node check.js
 node ridge-test.js
+node canopy-test.js
+node opening-test.js
 node field-test.js
 node mechanics.js
 node wild-test.js

@@ -1,5 +1,5 @@
 import { Peer } from "peerjs";
-const prefix = "axii-galleries5-";
+const prefix = "axii-canopy1-";
 const code = () =>
   Array.from(
     crypto.getRandomValues(new Uint8Array(8)),

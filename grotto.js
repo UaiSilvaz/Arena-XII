@@ -251,6 +251,8 @@ export function createCaverns(v, g, map, strip, surface, stone) {
     }
     paving.geometry.setAttribute("color", new T.Float32BufferAttribute(col, 4));
     lamp(group, sideLamp(m) * 2.72, 1.56, s * 1.23);
+    lintel.userData.weight = new T.Vector2();
+    veil(lintel, lintel.userData.weight, true);
     v.portals.push({ m, group, lintel, paving });
   }
   for (const c of g.tunnels) {
@@ -421,6 +423,54 @@ export function createCaverns(v, g, map, strip, surface, stone) {
 function sideLamp(m) {
   return m.sign > 0 ? -1 : 1;
 }
+// Use the same screen-space coverage on both layers of the cutaway. This
+// preserves depth testing on hair, roots and rocks, including in reverse.
+export const coverage = `
+float coverage(){return fract(52.982 * fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));}
+`;
+export function veil(group, weight, inverse = false) {
+  const materials = new Set();
+  group.traverse((o) => {
+    if (!o.material || materials.has(o.material)) return;
+    const mat = o.material;
+    materials.add(mat);
+    mat.customProgramCacheKey = () => (inverse ? "portal" : "passage");
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.cut = { value: weight };
+      shader.fragmentShader =
+        coverage +
+        "uniform vec2 cut;\n" +
+        shader.fragmentShader.replace(
+          "#include <clipping_planes_fragment>",
+          "#include <clipping_planes_fragment>\nif(coverage()" +
+            (inverse ? "<" : ">=") +
+            "cut.x)discard;",
+        );
+    };
+  });
+}
+export function passage(g, f, overview) {
+  if (overview) return { depth: 0 };
+  const m =
+    !f.cave &&
+    g.caves.find(
+      (m) =>
+        Math.abs(f.x - m.x) < 4.1 &&
+        (f.z - m.z) * m.sign >= 0 &&
+        (f.z - m.z) * m.sign < 3.7,
+    );
+  const chamber = f.cave || m?.tunnel;
+  if (!chamber) return { depth: 0 };
+  const advance = 22 - Math.abs(f.z - chamber.z);
+  const smooth = (x) => {
+    x = Math.max(0, Math.min(1, x));
+    return x * x * (3 - 2 * x);
+  };
+  const depth =
+    smooth((advance + 3.7) / 4.1) *
+    (m ? smooth((4.1 - Math.abs(f.x - m.x)) / 1.25) : 1);
+  return { chamber, depth };
+}
 export function cavernFrame(v, g, f, room, overview) {
   let lamps = [];
   for (const { m, group, lintel, paving } of v.portals) {
@@ -431,8 +481,9 @@ export function cavernFrame(v, g, f, room, overview) {
       (overview || (Math.abs(x) < 95 && Math.abs(z) < 95));
     paving.visible = true;
     // Fade the cobbled apron out on the underground side of the threshold.
-    if (paving.userData.inside !== !!room) {
-      paving.userData.inside = !!room;
+    const reveal = m.tunnel === v.openRoom ? v.cut.x : 0;
+    if (paving.userData.inside !== reveal) {
+      paving.userData.inside = reveal;
       const color = paving.geometry.attributes.color;
       for (let j = 0; j < color.count; j++) {
         let t = Math.floor(j / 17) / 24,
@@ -445,17 +496,19 @@ export function cavernFrame(v, g, f, room, overview) {
               1,
               (1 - t) * 3.3,
               Math.min(u, 1 - u) * 8,
-              room ? (t - 0.56) * 35 : 1,
+              1 - reveal + reveal * Math.min(1, Math.max(0, (t - 0.56) * 35)),
             ),
           ),
         );
       }
       color.needsUpdate = true;
     }
+    const weight = m.tunnel === v.openRoom ? v.cut.x : 0;
+    lintel.userData.weight.x = weight;
     lintel.visible =
-      !room &&
+      weight < 1 &&
       !(Math.abs(x) < 5.8 && z < (m.sign === 1 ? -0.15 : 0.95) && z > -9);
-    if (!room && !overview && x * x + z * z < 900)
+    if ((!room || room === m.tunnel) && !overview && x * x + z * z < 144)
       lamps.push([m.x + sideLamp(m) * 2.72, 1.56, m.z + m.sign * 1.23]);
   }
   if (room)

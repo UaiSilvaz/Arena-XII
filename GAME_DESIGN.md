@@ -61,7 +61,7 @@ Os nomes são rótulos do projeto. As plantas, altitudes, coordenadas, frequênc
 | Cânion dos ecos | Original | 24 | cânion, mesetas, caverna, riacho | dust, flood, heat |
 | Pomar artificial | Original | 24 | pomar, canais, silos, bosque | unsafe_resources, fog, blackout |
 
-No Relógio, doze setores revezam perigos locais. As associações definidas no JSON são raios às 12, chuva vermelha à 1, névoa tóxica às 2, primatas às 3 e onda às 10. Horários adicionais no modo livre são criações do jogo. A Capital em guerra é uma proposta de campanha futura com resgate e fuga, fora das 18 arenas. A cidade da 73ª é uma reconstrução do ambiente urbano citado no material.
+No Relógio, doze setores revezam perigos locais. As associações definidas no JSON são raios às 12, chuva vermelha à 1, névoa tóxica às 2, primatas às 3 e onda às 10. A referência visual fornecida nesta revisão acrescenta gaios às 4 e insetos às 11. Outros horários no modo livre são criações do jogo. O relógio avança a cada 300 segundos simulados. A Capital em guerra é uma proposta de campanha futura com resgate e fuga, fora das 18 arenas. A cidade da 73ª é uma reconstrução do ambiente urbano citado no material.
 
 ## Objetos e combate
 
@@ -86,3 +86,11 @@ A referência narrativa da primeira solicitação está no *compartilhamento ini
 As referências de floresta, penhasco, ponte de madeira, ruína e passagem subterrânea orientam composição e luz. Materiais próprios, rochas volumétricas, terreno com limites de inclinação na direção de visão e névoa localizada. As galerias mantêm o percurso a pé, com lanternas, escombros, raízes, pilares e caminho de pedra sobre a água. O minimapa usa as larguras de passagem. O ângulo da câmera permanece fixo.
 
 O terceiro acerto consecutivo amplia o dano e o recuo. X prepara um golpe forte ou um disparo mais potente. A guarda protege o setor frontal. Um aparo nos primeiros 185 ms da guarda contra corpo a corpo abre 750 ms para responder. O intervalo entre tentativas de aparo é de 680 ms. A esquiva cancela a preparação do golpe. O protocolo de duelo também envia X. As constantes são decisões de balanceamento.
+
+## Largadas e travessia automática
+
+As seis referências visuais orientam quatro conjuntos originais. A 10ª usa arquibancadas interrompidas e entulho no centro. A 50ª reúne 48 tributos em volta de 24 canteiros e de uma cobertura de oito painéis. A 74ª começa numa clareira com abrigo de chapas dobradas. A 75ª tem 12 passarelas entre a ilha e a margem com palmeiras. Os pedestais na água oferecem uma rota curta até o piso lateral inclusive a quem não sabe nadar. São interpretações de escala e equilíbrio para o jogo.
+
+O contato frontal contínuo de 0,14 s inicia a subida. Agachar impede a subida automática. É possível ficar no alto soltando a direção. Mudar para uma direção lateral ou oposta dá início à descida. A fase da passada depende da distância percorrida após colisões. A superfície e a galeria compartilham uma máscara de visibilidade durante a aproximação às bocas. O caminho físico é o mesmo nos dois sentidos.
+
+A audiência chega a 30 pontos e favorece entregas mais rápidas. O custo de uma entrega varia de três a cinco pontos. A queda dura três segundos e o suprimento pode ser disputado. Há perda gradual de audiência depois de 12 s imóveis sob cobertura. Fora do Relógio, o diretor pode reagir a 75 s sem eliminação com fogo ou insetos. O jogo acompanha pegadas recentes e sons de corrida na IA. O encerramento voluntário de uma aliança próxima afeta a audiência e impede que a dupla refaça o pacto imediatamente. Os números são ajustes de jogo.

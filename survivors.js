@@ -696,11 +696,12 @@ export function animate(a, p, t, dt) {
   const climb =
     p.scramble || (p.tree && p.lift < 3.52) || (!p.tree && p.lift > 0.05);
   const perched = p.tree && p.lift >= 3.52;
-  const angle = p.tree ? Math.atan2(p.tree.x - p.x, p.tree.z - p.z) : p.angle;
+  if (p.tree) a.trunkAngle = Math.atan2(p.tree.x - p.x, p.tree.z - p.z);
+  const angle = p.tree || p.lift > 0.32 ? (a.trunkAngle ?? p.angle) : p.angle;
   a.turn = damp(a.turn, angle, fast);
   root.rotation.y = a.turn;
   root.position.set(p.x, p.alt || 0, p.z);
-  const speed = Math.hypot(p.vx, p.vz);
+  const speed = p.travelSpeed ?? Math.hypot(p.vx, p.vz);
   a.gait = mix(a.gait, clamp(speed / 4.6), fade);
   a.pace = mix(a.pace, clamp((speed - 4.8) / 3.2), fade);
   a.water = mix(a.water, +!!swim, fade);
@@ -710,7 +711,10 @@ export function animate(a, p, t, dt) {
     run = a.pace,
     gait = a.gait;
   const dir = p.vx * Math.sin(a.turn) + p.vz * Math.cos(a.turn) < -0.4 ? -1 : 1;
-  const phase = p.step * dir,
+  const delta = p.step - (a.lastStep ?? p.step);
+  a.lastStep = p.step;
+  a.phase = (a.phase ?? p.step) + delta * dir;
+  const phase = a.phase,
     stride = Math.sin(phase) * gait;
   const air = p.jump > 0 ? Math.sin((Math.PI * p.jump) / 0.72) : 0;
   const breath = Math.sin(t * 2.95 + p.id);
@@ -724,7 +728,10 @@ export function animate(a, p, t, dt) {
     wind = Math.sin(Math.PI * clamp(u / hit));
   const slash = strike * Math.sin((u - hit) * 5.6);
   const pain = clamp((p.stagger || 0) / 0.16);
-  const climbTime = p.scramble ? t * 6 : p.lift * 2.42;
+  const climbTime = p.scramble ? p.step * 1.08 : p.lift * 2.9;
+  a.grip = mix(a.grip || 0, +!!climb, fade);
+  const hold = a.grip;
+  const pull = hold * Math.sin(climbTime * 2);
   const lean =
     low * 0.36 +
     run * 0.245 +
@@ -735,23 +742,26 @@ export function animate(a, p, t, dt) {
   const elevation =
     p.height +
     0.016 * breath +
-    0.062 * gait * Math.cos(phase * 2) -
+    (0.032 + 0.04 * run) * gait * Math.cos(phase * 2) +
+    0.034 * pull -
     low * 0.49 -
     0.024 * gait -
     0.14 * strike;
   b.position.y = mix(elevation, -1.04 + Math.sin(t * 5) * 0.054, water);
-  b.rotation.x = water * 1.12 + (p.dash > 0 ? 0.55 : 0);
+  b.position.x = 0.036 * stride + 0.062 * hold * Math.sin(climbTime);
+  b.rotation.x = 0.075 * hold + water * 1.12 + (p.dash > 0 ? 0.55 : 0);
   if (water > 0) b.position.z = -1.64 * water;
   else
     b.position.z =
       strike * (p.heavy ? 0.28 : 0.12) - wind * 0.085 - pain * 0.13;
+  b.position.z += 0.53 * clamp(p.lift / 0.93);
   pivot.rotation.x = mix(lean + 0.041, -0.13, water);
-  pivot.rotation.y = climb
-    ? 0.24 * Math.cos(climbTime)
-    : stride * 0.17 +
-      (p.weapon === 3
-        ? -0.61 * strike
-        : (p.heavy ? 1.25 : 0.94) * slash * (p.combo ? 1 : -1));
+  pivot.rotation.y =
+    hold * 0.22 * Math.cos(climbTime) +
+    (1 - hold) * stride * 0.17 +
+    (p.weapon === 3
+      ? -0.61 * strike
+      : (p.heavy ? 1.25 : 0.94) * slash * (p.combo ? 1 : -1));
   pivot.rotation.z =
     water * 0.24 * Math.sin(t * 5) + stride * 0.045 + pain * 0.164;
   a.neck.rotation.x =
@@ -785,13 +795,7 @@ export function animate(a, p, t, dt) {
       arm -= air * 0.52;
       side += sign * 0.81 * air;
     }
-    if (climb) {
-      thigh = -0.88 + 0.61 * reach;
-      knee = 1.23 - 0.54 * reach;
-      arm = -2.33 - 0.72 * reach;
-      elbow = -0.51 + 0.35 * reach;
-      side = 0.34 * sign;
-    } else if (swim) {
+    if (swim) {
       thigh = 0.19 * Math.sin(cycle * 2 + i * Math.PI);
       knee = 0.25 + 0.17 * Math.cos(cycle * 2 + i * Math.PI);
       arm = -1.47 - 1.46 * Math.cos(cycle);
@@ -839,6 +843,14 @@ export function animate(a, p, t, dt) {
     }
     if (!climb && !swim)
       thigh += sign * (strike * (p.heavy ? 0.47 : 0.28) - wind * 0.15);
+    if (hold > 0.001) {
+      const flex = Math.sin(climbTime + 0.68 + i * Math.PI);
+      thigh = mix(thigh, -0.91 + 0.54 * flex, hold);
+      knee = mix(knee, 1.22 - 0.62 * flex, hold);
+      arm = mix(arm, -2.1 - 0.68 * reach, hold);
+      elbow = mix(elbow, -0.78 + 0.49 * reach, hold);
+      side = mix(side, 0.26 * sign, hold);
+    }
     legs[i].rotation.x = damp(legs[i].rotation.x, thigh, fast);
     legs[i].rotation.z = sign * (0.076 + 0.15 * strike + 0.16 * low);
     knees[i].rotation.x = mix(knees[i].rotation.x, knee, fast);
@@ -858,6 +870,7 @@ export function animate(a, p, t, dt) {
   a.coat.color
     .copy(a.dry)
     .multiplyScalar(1 - 0.34 * p.wet - (p.land === "Pântano" ? 0.19 : 0));
+  if (p.concealed) a.coat.color.multiply(new T.Color(0x637941));
   if (p.sleeping) {
     pivot.rotation.x = 0.54;
     b.position.y = -0.86;

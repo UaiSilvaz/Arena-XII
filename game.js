@@ -1,3 +1,4 @@
+import { technician, drink } from "./survival.js";
 import { prepare, strike } from "./combat.js";
 import { actions, layout, features } from "./wild.js";
 import * as I from "./inventory.js";
@@ -167,7 +168,7 @@ export const GRACE = 18,
 export const skills = [
   "Apelo ao público",
   "Postura defensiva",
-  "Desarmar fio",
+  "Recuperar circuito",
   "Respirar fundo",
   "Poupar fôlego",
   "Arrancada",
@@ -224,15 +225,24 @@ export class Game {
     configure(this, opt, rnd);
     this.forest = randomPoint(142, 90);
     this.ruin = randomPoint(154, 95);
+    this.starts = [];
     players.forEach((p, i) => {
-      let a = (TAU * (i - (human?.id || 0))) / players.length;
+      const seat = (i - (human?.id || 0) + players.length) % players.length;
+      const clock = this.mapId === 1;
+      const radius = clock ? (seat < 24 ? 43 : 53) : 24;
+      const a = clock
+        ? (Math.floor((seat % 24) / 2) * Math.PI) / 6 +
+          ((seat % 2 ? -1 : 1) * 4.1) / radius
+        : (TAU * seat) / players.length;
+      const start = { x: Math.sin(a) * radius, z: Math.cos(a) * radius };
+      this.starts.push(start);
       Object.assign(p, {
-        x: Math.sin(a) * 24,
-        z: Math.cos(a) * 24,
+        ...start,
         escape: {
           x: Math.sin(a) * rnd(124, 154),
           z: Math.cos(a) * rnd(124, 154),
         },
+        alt: 0.083,
         angle: a + Math.PI,
       });
     });
@@ -242,6 +252,8 @@ export class Game {
         k = this.region(o);
       if (
         ["Lava", "Rio", "Ponte", "Espinhos"].includes(k) ||
+        (this.mapId === 1 && Math.hypot(o.x, o.z) < 66) ||
+        (this.mapId === 3 && Math.hypot(o.x, o.z) < 48) ||
         (k === "Planície" && dice() < 0.47)
       )
         continue;
@@ -267,9 +279,16 @@ export class Game {
       }
     }
     features(this);
-    this.bushes = this.bushes.filter(
-      (o) => !onBridge(this, o, o.r) && !this.caves.some((c) => dist(c, o) < 6),
-    );
+    this.bushes = this.bushes
+      .filter(
+        (o) =>
+          Math.hypot(o.x, o.z) >
+          (this.mapId === 1 ? 66 : this.mapId === 3 ? 48 : 29),
+      )
+      .filter(
+        (o) =>
+          !onBridge(this, o, o.r) && !this.caves.some((c) => dist(c, o) < 6),
+      );
     I.populate(this, pick, rnd);
   }
   cell(p) {
@@ -303,6 +322,14 @@ export class Game {
     if (p.cave) return "Caverna";
     if (onBridge(this, p)) return "Ponte";
     if (lakeDepth(this, p.x, p.z) > 0.01) return "Rio";
+    if (
+      this.mapId === 1 &&
+      Math.hypot(p.x, p.z) >= 30 &&
+      Math.hypot(p.x, p.z) < 62
+    )
+      return this.starts.some((o) => dist(p, o) < 0.92)
+        ? "Pedestal"
+        : "Passarela";
     if (this.caves.some((c) => Math.abs(c.x - p.x) < c.r && dist(p, c) < c.r))
       return "Entrada";
     if (dist(p, origin) < 28) return "Central";
@@ -329,7 +356,7 @@ export class Game {
       p.shield = 12;
       p.ward = 5;
     }
-    if (p.d === 2) this.traps = this.traps.filter((t) => dist(p, t) > 12);
+    if (p.d === 2) technician(this, p);
     if ([3, 4, 6].includes(p.d)) {
       p.en = Math.min(100, p.en + 22);
       p.oxygen = 100;
@@ -347,7 +374,14 @@ export class Game {
       for (let l of this.loot)
         if (l.unsafe && dist(p, l) < 18) l.unsafe = false;
     if (p.d === 11) p.sight = this.time + 20;
-    if (p === (this.local || this.human)) this.notify(skills[p.d][0]);
+    if (p === (this.local || this.human) && p.skill > 0)
+      this.notify(
+        p.d === 2
+          ? p.charged
+            ? "Circuito recuperado"
+            : "Armadilha elétrica montada"
+          : skills[p.d][0],
+      );
   }
   drop(p, type) {
     I.spawn(
@@ -392,7 +426,15 @@ export class Game {
     if (!silent) this.notify(hazards[i] + " • " + this.region(e), e);
   }
   link(a, b) {
-    if (a.ally || b.ally || this.live <= 2 || !b.alive) return;
+    if (
+      a.truceEnd > this.time ||
+      b.truceEnd > this.time ||
+      a.ally ||
+      b.ally ||
+      this.live <= 2 ||
+      !b.alive
+    )
+      return;
     a.trust = b.trust = a.d === b.d ? 0.57 : 0.28;
     a.ally = b;
     b.ally = a;
@@ -464,6 +506,8 @@ export class Game {
   damage(p, n, k, why) {
     if (p.drone) {
       if (!p.alive) return;
+      if (k && n >= 4 && k !== p && k.alive)
+        k.renown = Math.min(30, k.renown + Math.min(2.5, n * 0.067));
       p.hp -= n;
       if (p.hp <= 0) {
         p.alive = false;
@@ -496,6 +540,9 @@ export class Game {
       n -= lost;
     }
     if (n <= 0) return;
+    if (p.d === 2) n *= 1.15;
+    if (k && n >= 4 && k !== p && k.alive)
+      k.renown = Math.min(30, k.renown + Math.min(2.5, n * 0.067));
     if (k && n > 10 && !p.guard) {
       p.shelter = this.time + 12;
       p.stagger = Math.max(p.stagger || 0, 0.16);
@@ -535,6 +582,7 @@ export class Game {
     p.when = this.time;
     if (k) {
       k.kills++;
+      k.renown = Math.min(30, k.renown + 3);
       k.level = Math.min(6, k.level + 1);
     }
     this.unlink(p);
@@ -543,6 +591,7 @@ export class Game {
     this.notify(p.name + " • D" + (p.d + 1) + " eliminado", null, p);
   }
   use(p, t) {
+    if (t === 4 && !p.bag[4] && drink(this, p)) return;
     return I.use(this, p, t);
   }
   take(p, l) {
@@ -588,7 +637,7 @@ export class Game {
     let t = p.weapon;
     p.cd =
       [0.56, 0.48, 0.85, 1.05][t] *
-      (p.d === 2 ? 0.85 : 1) *
+      (p.d === 2 ? 1.09 : 1) *
       (p.burst > 0 ? 0.6 : 1);
     if (p.active)
       p.cd =
@@ -625,7 +674,17 @@ export class Game {
     let n =
       power *
       (move.counter ? 1.65 : move.strong ? 1.58 : move.ender ? 1.34 : 1) *
-      (p.d === 11 ? 1.14 : 1) *
+      (p.d === 2 && t !== 3
+        ? 0.81
+        : p.d < 2 && t !== 3
+          ? 1.15
+          : p.d === 6 && ["hatchet", "battle_axe"].includes(kind)
+            ? 1.25
+            : p.d === 3 && kind === "trident"
+              ? 1.3
+              : p.d === 11 && kind === "bow"
+                ? 1.14
+                : 1) *
       (p.train === 0 ? 1.16 : 1) *
       rnd(0.88, 1.12);
     let x = Math.sin(move.angle),
@@ -722,7 +781,7 @@ export class Game {
       }
     }
 
-    if (this.time < GRACE && p.id % 6 === 0) {
+    if (this.time < GRACE && (p.d < 2 || p.d === 3 || p.id % 6 === 0)) {
       let pickUp = this.nearest(
         p,
         this.loot,
@@ -733,7 +792,7 @@ export class Game {
       p.goal = pickUp || p.escape;
       return;
     }
-    if (this.time < 24 && p.id % 6 !== 0) {
+    if (this.time < 24 && p.d >= 2 && p.d !== 3 && p.id % 6 !== 0) {
       if (p.land === "Lava" || p.land === "Espinhos") {
         let o = this.zones.find((o) => dist(o, p) < o.r);
         if (o) {
@@ -1139,12 +1198,36 @@ export class Game {
         !p.tree &&
         (dx || dz)
       ) {
+        if (this.mapId === 3) {
+          const d = dist(p, origin);
+          if (
+            d > 29 &&
+            d < 49 &&
+            p.goal &&
+            (dist(p.goal, origin) - 37) * (d - 37) < 0
+          ) {
+            const gap =
+              (Math.round((Math.atan2(p.x, p.z) * 4) / Math.PI) * Math.PI) / 4;
+            const target =
+              Math.abs(Math.sin(Math.atan2(p.x, p.z) - gap)) * d > 1.6
+                ? d
+                : d < 37
+                  ? 47
+                  : 30;
+            dx = Math.sin(gap) * target - p.x;
+            dz = Math.cos(gap) * target - p.z;
+          }
+        }
         const angle = Math.atan2(dx, dz);
         let steer = (a) => {
           let t = { x: p.x + Math.sin(a) * 1.52, z: p.z + Math.cos(a) * 1.52 };
           return (
             !this.block(t, 0.48) &&
-            !(p.profile === "none" && water(this, t) > 1.04) &&
+            !(
+              p.profile === "none" &&
+              water(this, t) > 1.04 &&
+              !(this.mapId === 1 && p.land === "Pedestal")
+            ) &&
             this.region(t) !== "Lava"
           );
         };
@@ -1162,6 +1245,7 @@ export class Game {
       }
       let len = Math.hypot(dx, dz),
         k = (p.land = this.region(p));
+      if (p === this.human || p === this.remote) this.grip(p, dx, dz, dt);
       if (p.tree || p.lift > 0.3 || p.stagger > 0) {
         dx = dz = len = 0;
         p.vx = p.vz = 0;
@@ -1195,7 +1279,7 @@ export class Game {
                         : p.cd > 0
                           ? 2
                           : 12) *
-              (p.d === 9 && run ? 0.66 : 1),
+              (p.d === 9 && run ? 0.66 : p.d < 2 && run ? 0.8 : 1),
         ),
       );
       if (p.root > 0) attack = false;
@@ -1248,7 +1332,7 @@ export class Game {
           (p.vz * pace + (p.forceZ || 0) + Math.cos(p.angle) * advance) * dt;
         p.forceX = (p.forceX || 0) * 0.74;
         p.forceZ = (p.forceZ || 0) * 0.74;
-        p.step += dt * Math.hypot(p.vx, p.vz) * (run ? 1.68 : 2.04);
+        // Footfall phase is measured after collision resolution.
         let o = !p.cave && this.block(p, 0.44);
         if (o && !(o.type === "rock" && o.r < 1.2 && p.height > 1.12)) {
           let a =
@@ -1279,17 +1363,24 @@ export class Game {
         }
       }
       traverse(this, p, x0, z0, dt);
+      const travel = Math.hypot(p.x - x0, p.z - z0);
+      p.travelSpeed = Math.min(10, travel / dt);
+      p.step += Math.min(0.36, travel) * (p.crouch ? 2.8 : run ? 1.76 : 2.18);
       if (p.pending && this.time >= p.pending.at) this.contact(p);
       if (attack) this.attack(p, heavy);
       p.food = Math.max(
         0,
-        p.food - ((dt * 200) / this.duration) * (p.d === 8 ? 0.54 : 0.85),
+        p.food -
+          ((dt * 200) / this.duration) *
+            (p.d === 8 || p.d === 11 ? 0.54 : p.d < 2 ? 1.18 : 0.85),
       );
       p.water = p.fresh
         ? Math.min(100, p.water + dt * 2)
         : Math.max(
             0,
-            p.water - ((dt * 187) / this.duration) * (p.d === 6 ? 0.73 : 1.19),
+            p.water -
+              ((dt * 187) / this.duration) *
+                (p.d === 6 ? 0.73 : p.d < 2 ? 1.43 : 1.19),
           );
       if (p.height < 0.3 && (k === "Lava" || k === "Espinhos"))
         this.damage(p, dt * (k === "Lava" ? 17 : 6), null, k);

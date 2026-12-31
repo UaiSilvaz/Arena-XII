@@ -1,9 +1,10 @@
+import { landmarks } from "./landmarks.js";
 import { tile, addBiomes } from "./biome.js";
-import { createCaverns, cavernFrame } from "./grotto.js";
+import { createCaverns, cavernFrame, coverage, veil } from "./grotto.js";
 import * as T from "three";
 import { alt, underground, widthAt, elevation } from "./land.js";
 import { model } from "./gear.js";
-import { eventNames } from "./director.js";
+import { eventNames, sector } from "./director.js";
 export function landscape(g) {
   let geo = new T.PlaneGeometry(500, 500, 250, 250),
     pos = geo.attributes.position,
@@ -68,12 +69,13 @@ export function setup(v, g, Terrain, plaza) {
     orig(shader);
     shader.uniforms.mouth = { value: v.mouth };
     shader.fragmentShader =
+      coverage +
       "uniform vec4 mouth;\n" +
       shader.fragmentShader.replace(
         "#include <map_fragment>",
         `#include <map_fragment>
  vec2 vpos=(vec2(vMapUv.x,1.-vMapUv.y)-.5)*500.;if(length(vpos)>246.0)discard;vec2 delta=vpos-mouth.xy;
- if(mouth.z>0.&&abs(delta.x)<10.5&&abs(delta.y)<22.0) discard;`,
+ if(mouth.z>0.&&abs(delta.x)<3.15+7.35*(1.-smoothstep(13.,22.,abs(delta.y)))&&abs(delta.y)<22.0&&coverage()<mouth.z) discard;`,
       );
   })(Terrain.material.onBeforeCompile);
   v.mouth = new T.Vector4(0, 0, 0, 0);
@@ -82,6 +84,8 @@ export function setup(v, g, Terrain, plaza) {
   map.needsUpdate = true;
   map.anisotropy = 4;
   createCaverns(v, g, map, strip, surface, tile(1));
+  v.cut = new T.Vector2();
+  for (const group of v.cells) veil(group, v.cut);
   addBiomes(v, g);
   v.torch = new T.PointLight(0xffae5b, 18, 15);
   v.scene.add(v.torch);
@@ -93,25 +97,7 @@ export function setup(v, g, Terrain, plaza) {
   sea.material.opacity = 0.81;
   sea.rotation.x = -Math.PI / 2;
   v.scene.add(sea);
-  const horn = new T.Group();
-  v.scene.add(horn);
-  v.horn = horn;
-  for (let j = 0; j < 11; j++)
-    strip(
-      horn,
-      (u, t) => {
-        let a = ((j + u) * 2 * Math.PI) / 11,
-          r = 0.14 + 2.54 * t ** 1.45 + 0.09 * Math.sin(u * Math.PI);
-        return [
-          Math.cos(a) * r - 0.8 * Math.sin(t * 5),
-          r + 0.06 + Math.sin(a) * r,
-          -3.2 + t * 6.3,
-        ];
-      },
-      surface(j % 2 ? 0xc09241 : 0xe2b459, 0.68, 0.32),
-      15,
-      3,
-    );
+  landmarks(v, g);
   v.props = new Map();
   v.fauna = new Map();
 }
@@ -183,18 +169,20 @@ function beast(id) {
   return animal;
 }
 export function sceneFrame(v, g, f, room, overview, X, Y, w, h) {
-  const strength = room
-    ? Math.min(1, (22 - Math.abs(room.z - f.z)) / 3 + 0.34)
-    : 0;
-  v.mouth.set(room?.x || 0, room?.z || 0, strength, 0);
-  v.banks.visible = !room && !overview;
+  const strength = v.dusk;
+  const chamber = v.openRoom;
+  v.mouth.set(chamber?.x || 0, chamber?.z || 0, v.cut.x, 0);
+  v.banks.visible = strength < 1 && !overview;
   v.flow.value = g.time;
   cavernFrame(v, g, f, room, overview);
-  v.cells.forEach((cell, i) => (cell.visible = g.tunnels[i] === room));
-  v.outdoors.forEach((o) => (o.visible = !room || o === v.ground));
-  v.torch.visible = !!room || !!f.lamp;
+  v.cells.forEach(
+    (cell, i) => (cell.visible = g.tunnels[i] === chamber && v.cut.x > 0),
+  );
+  v.outdoors.forEach((o) => (o.visible = strength < 1 || o === v.ground));
+  v.torch.visible = !!chamber || !!f.lamp;
   v.torch.position.set(f.x - 2, f.alt + 4, f.z + 1);
-  v.torch.intensity = (f.lamp ? 36 : 14) + Math.sin(g.time * 11);
+  v.torch.intensity =
+    (f.lamp ? 36 : 14 * strength) + strength * Math.sin(g.time * 11);
   let wave = g.surge === "wave" && g.waveSector != null;
   if (v.isWave !== wave) {
     v.isWave = wave;
@@ -211,10 +199,30 @@ export function sceneFrame(v, g, f, room, overview, X, Y, w, h) {
   v.sea.visible = !!g.flood && !room;
   v.sea.position.y = g.flood;
   v.plaza.rotation.z = g.turn || 0;
-  v.horn.rotation.y = g.turn || 0;
+  v.landmarks.visible = !room;
+  v.horn.rotation.y = (g.turn || 0) + (g.mapId === 2 ? 0 : -0.61);
+  const occlusion =
+    overview || v.intro > 0.2
+      ? 0
+      : Math.min(
+          1,
+          Math.max(
+            0,
+            Math.min(
+              6.3 - Math.abs(f.x),
+              f.z + (g.mapId === 2 ? 13 : 8),
+              5 - f.z,
+            ),
+          ),
+        );
+  for (const m of v.monument) {
+    m.transparent = true;
+    m.opacity = 1 - 0.84 * occlusion;
+    m.depthWrite = occlusion < 0.1;
+  }
   v.wall.visible = v.edge.visible = !room;
   v.ground.material.color.setScalar(
-    room ? 1 - 0.67 * strength : g.dark ? 0.43 : 1,
+    (g.dark ? 0.43 : 1) * (1 - 0.67 * strength),
   );
   for (let [o, obj] of v.props)
     if (!g.loot.includes(o)) {
@@ -274,7 +282,29 @@ export function sceneFrame(v, g, f, room, overview, X, Y, w, h) {
 }
 export function weatherFX(c, g, f, room, w, h, X, Y, scale) {
   if (room) return;
-  let s = g.climate;
+  const local =
+    g.mapId === 1 && g.hour === sector(f) && Math.hypot(f.x, f.z) > 32;
+  let s =
+    g.mapId === 1 &&
+    ["blood_rain", "toxic_fog", "jabberjays"].includes(g.climate)
+      ? ""
+      : g.climate;
+  if (local && g.sectorDanger === "blood_rain") s = "blood_rain";
+  if (local && g.sectorDanger === "toxic_fog") s = "fog";
+  if (s === "blood_rain" || f.sickUntil > g.time) {
+    const dark = c.createRadialGradient(
+      w / 2,
+      h / 2,
+      scale * 1.2,
+      w / 2,
+      h / 2,
+      h * 0.55,
+    );
+    dark.addColorStop(0, "#3c070000");
+    dark.addColorStop(1, s === "blood_rain" ? "#55090af1" : "#5f7045ac");
+    c.fillStyle = dark;
+    c.fillRect(0, 0, w, h);
+  }
   if (
     ["storm", "whiteout", "ash", "blood_rain", "dust", "pollen"].includes(s)
   ) {

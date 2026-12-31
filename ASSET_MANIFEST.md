@@ -74,3 +74,7 @@ gear.js cria uma raiz por item, agrupa superfícies por material e reutiliza mal
 | Dardos de jogo | game_darts | — | — |
 
 As armas de lâmina compartilham construção de punho. Hastes e flechas usam perfis torneados. Os demais itens incluem extrusões, cordões curvos, volumes de tecido, recipientes, ração em forma de fruta, curativo enrolado e munição. A aljava usa a quantidade calculada pelo inventário. Malhas, mãos, encaixes e animações ainda precisam de validação artística em todas as combinações. A tabela não equivale a 35 modelos externos licenciados.
+
+## Conjuntos de largada
+
+landmarks.js, palms.js e terrain.js criam a cobertura de painéis, o metal dobrado, a arquibancada, o entulho, as passarelas, a lagoa animada, as palmeiras e os canteiros. A textura das pétalas é gerada durante a construção da cena. As seis imagens da solicitação foram usadas como referências de composição. Não foram incluídas no pacote.

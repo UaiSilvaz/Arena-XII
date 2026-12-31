@@ -119,12 +119,26 @@ export function layoutV2(g, rnd) {
   }
   bake(g);
 }
+export function spokeDistance(x, z) {
+  const angle = Math.atan2(x, z);
+  return (
+    Math.abs(
+      Math.sin(angle - (Math.round((angle * 6) / Math.PI) * Math.PI) / 6),
+    ) * Math.hypot(x, z)
+  );
+}
 export function lakeDepth(g, x, z) {
   if (!g.lake) return 0;
   let d = Math.hypot(x - g.lake.x, z - g.lake.z);
   if (g.mapId === 1) {
-    let a = Math.atan2(x, z);
-    if (Math.abs(Math.sin(a * 6)) * d < 12) return 0;
+    if (d < 30 || d > 62 || spokeDistance(x, z) < 1.86) return 0;
+    if (
+      g.starts?.some(
+        (p) =>
+          Math.abs(p.x - x) < 1 && (p.x - x) ** 2 + (p.z - z) ** 2 < 0.92 ** 2,
+      )
+    )
+      return 0;
     return clamp(Math.min(d - 30, 62 - d) * 0.47, 0, 4);
   }
   return g.mapId === 6 ? 0 : clamp((g.lake.r - d) * 0.34, 0, 3.3);
@@ -215,6 +229,8 @@ function bake(g) {
         0.068 * Math.sin(a * 0.093 + b * 0.038) +
         0.028 * Math.sin(b * 0.18 - a * 0.126);
       let h = g.amp * (rolling + ridge * (rugged ? 1.27 : 1.06));
+      if (g.mapId === 2)
+        h += 30 * Math.exp(-((x + 14) ** 2 / 3500 + (z + 143) ** 2 / 1600));
       if (urban) h *= 0.38;
       if (g.mapId === 3) h += 10 * smooth(44, 65, d);
       if (g.mapId === 16)
@@ -226,7 +242,9 @@ function bake(g) {
       h =
         h * smooth(0, 26, bank) +
         0.74 * smooth(0, 5, bank) * (1 - smooth(6, 19, bank));
-      h *= smooth(32, 66, d) * (1 - smooth(209, 244, d));
+      h *=
+        smooth(g.mapId === 3 ? 49 : 32, g.mapId === 3 ? 72 : 66, d) *
+        (1 - smooth(209, 244, d));
       for (let t of g.tunnels) {
         let dx = x - t.x,
           dz = z - t.z;
@@ -298,11 +316,26 @@ export function widthAt(c, z) {
       (2.1 + 1.05 * Math.cos(d * 0.36 + c.id) + 0.55 * Math.sin(d * 0.61))
   );
 }
+function floorHeight(g, p) {
+  const d = Math.hypot(p.x, p.z);
+  if (g.mapId === 1 && d > 29.8 && d < 62.5 && spokeDistance(p.x, p.z) < 1.86)
+    return 0.092;
+  if (
+    (g.mapId === 1 ? d > 41 && d < 55 : Math.abs(d - 24) < 1.2) &&
+    g.starts.some(
+      (o) =>
+        Math.abs(o.x - p.x) < 1.1 && (o.x - p.x) ** 2 + (o.z - p.z) ** 2 < 1.04,
+    )
+  )
+    return 0.083;
+  if (g.mapId === 2 && d < 6.65) return 0.145;
+  return 0;
+}
 export function elevation(g, p) {
   return p.cave
     ? underground(p.cave, p.z, p.x)
     : Math.max(
-        alt(g, p.x, p.z) + (onBridge(g, p) ? 0.124 : 0),
+        alt(g, p.x, p.z) + (onBridge(g, p) ? 0.124 : floorHeight(g, p)),
         floods(g, p) ? g.flood : -100,
       );
 }
@@ -322,26 +355,56 @@ export function liquid(g, p, dt) {
   p.struggle = p.swim && p.profile === "none";
   p.dive = p.swim && profile.dive_enabled && p.diveKey && p.oxygen > 1;
   p.oxygen = clamp(
-    p.oxygen + dt * (p.dive ? -8 : p.struggle && p.en < 5 ? -15 : 20),
+    p.oxygen +
+      dt * (p.dive ? (p.d === 3 ? -4 : -8) : p.struggle && p.en < 5 ? -15 : 20),
     0,
     100,
   );
-  p.fresh =
-    depth > 0 &&
-    g.mapId !== 1 &&
-    g.mapId !== 8 &&
-    g.climate !== "drought" &&
-    (g.mapId !== 2 || !!find(p, "spile"));
+  const source =
+    depth > 0 && ![1, 8].includes(g.mapId) && g.climate !== "drought";
+  const unsafe =
+    source &&
+    (g.mapId === 2 ||
+      p.land === "Pântano" ||
+      (!p.cave &&
+        g.lake &&
+        Math.hypot(p.x - g.lake.x, p.z - g.lake.z) < g.lake.r));
+  p.raw =
+    !!unsafe &&
+    !(g.mapId !== 2 && find(p, "torch") && find(p, "canteen") && !p.swim);
+  p.fresh = source && !p.raw;
   if (p.fresh && find(p, "canteen")?.fill === 0) {
     find(p, "canteen").fill = 1;
     p.bag[4] = 1;
     p.mass += 1;
   }
-  p.drain = profile.stamina_drain_per_s * (1 + p.mass / 13);
-  p.waterSpeed = profile.speed_m_s;
+  p.drain =
+    profile.stamina_drain_per_s *
+    (1 + p.mass / 13) *
+    (p.d === 11 && p.struggle ? 1.22 : 1);
+  p.waterSpeed = profile.speed_m_s * (p.d === 3 ? 1.18 : 1);
 }
 export function traverse(g, p, x, z, dt) {
   let c = p.cave;
+  if (!c && g.mapId === 3) {
+    const radius = Math.hypot(p.x, p.z),
+      a = Math.atan2(p.x, p.z);
+    const side = Math.sin(a - (Math.round((a * 4) / Math.PI) * Math.PI) / 4);
+    if (radius > 34.95 && radius < 41.58 && Math.abs(side) * radius > 2.6) {
+      const r = Math.hypot(x, z) < 38.3 ? 34.95 : 41.58;
+      // Slide around the stands toward an aisle, never cross the high row.
+      if (Math.hypot(x, z) > 34.96 && Math.hypot(x, z) < 41.57) {
+        const clip =
+          (Math.round((a * 4) / Math.PI) * Math.PI) / 4 +
+          Math.sign(side) * Math.asin(2.59 / radius);
+        p.x = Math.sin(clip) * radius;
+        p.z = Math.cos(clip) * radius;
+      } else {
+        p.x *= r / radius;
+        p.z *= r / radius;
+      }
+    }
+  }
   if (c) {
     let w = widthAt(c, p.z) - 0.46;
     p.x = clamp(p.x, c.x - w, c.x + w);
@@ -435,7 +498,7 @@ export function navigate(g, p) {
     let r =
       Math.abs(Math.sin(Math.atan2(p.x, p.z) - a)) * d > 1.15
         ? d
-        : g.progress > 0.76
+        : g.progress > 0.76 || (g.time < 38 && p.d < 2)
           ? 22
           : 68;
     p.goal = { x: Math.sin(a) * r, z: Math.cos(a) * r };

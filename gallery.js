@@ -39,7 +39,8 @@ export function gallery(group, c, rng, stone) {
   for (let j = -18; j <= 18; j++) {
     let z = -5.65 + j * 0.816;
     for (let i = -1; i <= 1; i++) {
-      if (Math.abs(j) > 7 && rng() > 0.61) continue;
+      if (Math.abs(j) > 9 && (Math.abs(j) > 14 || (i !== 0 && rng() > 0.8)))
+        continue;
       const x = i * 1.018 + (rng() - 0.5) * 0.065;
       masonry(
         x,

@@ -84,6 +84,28 @@ try {
   await click("quick");
   await p.waitForFunction(() => qa().g?.time > 0);
   await shot("forest-v2");
+  await p.evaluate(() => {
+    let { g, focus: f } = qa();
+    const tree = g.objects.find(
+      (o) =>
+        o.type === "pine" &&
+        Math.hypot(o.x, o.z) > 90 &&
+        !g.block({ x: o.x, z: o.z + 2.8 }, 0.9) &&
+        g.region({ x: o.x, z: o.z + 1 }) !== "Rio" &&
+        g.region({ x: o.x, z: o.z + 2.8 }) !== "Rio" &&
+        Math.abs(o.z) < 170 &&
+        !g.caves.some((m) => Math.hypot(m.x - o.x, m.z - o.z) < 10),
+    );
+    Object.assign(f, { x: tree.x, z: tree.z + 2.45, vx: 0, vz: 0 });
+  });
+  await p.keyboard.down("w");
+  await p.waitForFunction(() => qa().focus.lift > 3.5, null, { timeout: 8000 });
+  await p.keyboard.up("w");
+  await shot("canopy");
+  await p.keyboard.down("s");
+  await p.waitForFunction(() => qa().focus.lift === 0, null, { timeout: 5000 });
+  await p.keyboard.up("s");
+  console.log("W subiu, S desceu");
   console.log("Spawn", await p.evaluate(() => qa().focus.gear.length));
   await p.evaluate(() => {
     let { focus: p, g, I, view } = qa();

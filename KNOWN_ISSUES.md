@@ -20,3 +20,9 @@
 - Os efeitos são sintetizados. O teste mediu sinal no destino de áudio. A validação auditiva individual de cada som, a mixagem em diferentes dispositivos, vozes e trilha orquestral permanecem pendentes.
 - Duelo experimental para dois com IA. Os dois personagens são sorteados. A sala usa PeerJS e WebRTC, sem servidor dedicado de simulação, substituição de anfitrião remoto ou reconexão persistente. Redes restritivas, suspensão da aba, divergência de simulação ou indisponibilidade da sinalização podem interromper a sessão. A continuação após desconexão é local.
 - Validação em Chrome de desktop na mesma máquina. Ainda faltam testes entre redes físicas, placas integradas mais lentas, sessões longas de memória e navegadores móveis. O HTML independente incorpora texturas em base64 e tem cerca de 47 MB. Não há suporte a controles por toque.
+
+## Revisão de movimento e largada
+
+As quatro largadas possuem cenários próprios, mas as demais edições ainda reaproveitam parte da composição. A abertura panorâmica mantém o enquadramento parado até a aproximação final. A oclusão de alguns modelos usa transparência ou recorte pontilhado, que pode ficar visível em movimento. O cenário do estádio admite saída por corredores para o restante do mapa. As passagens são lineares.
+
+A camuflagem usa uma ação contextual, sem itens separados para lama e folhas. O tratamento de água é simplificado. O Distrito 3 recupera circuitos e arma descargas, sem terminais de controle. A audiência utiliza uma pontuação única por tributo. As intervenções e o resgate aquático de aliados são simulados. O relógio pode ser interrompido antes de completar as doze etapas. A visibilidade no início apresenta os tributos nos pedestais antes da aproximação da câmera.
