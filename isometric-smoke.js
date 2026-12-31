@@ -15,19 +15,19 @@ await page.goto("http://127.0.0.1:"+server.address().port+"/isometric.html",{wai
 await page.waitForFunction(()=>document.documentElement.dataset.arenaReady==="true",{},{timeout:90000});
 const state=()=>page.evaluate(()=>window.arenaPreview());
 await page.screenshot({path:"arena-demo-third-person.png"});
-const before=await state();assert.equal(before.view,1);assert.ok(before.triangles>0,"no triangles rendered");
+const before=await state();assert.equal(before.view,1);assert.ok(before.triangles>0,"no triangles rendered");assert.equal(before.shoulderSide,1);await page.keyboard.press("q");await page.waitForFunction(()=>window.arenaPreview().shoulderSide===-1);await page.keyboard.press("q");await page.waitForFunction(()=>window.arenaPreview().shoulderSide===1);
 await page.mouse.move(530,350);await page.mouse.move(610,320);await page.waitForFunction(y=>Math.abs(window.arenaPreview().cameraYaw-y)>.01,before.cameraYaw);
 await page.keyboard.down("w");await page.waitForFunction(b=>Math.hypot(window.arenaPreview().x-b.x,window.arenaPreview().z-b.z)>.18,before,{timeout:25000});await page.keyboard.up("w");
 const after=await state();assert.ok(Math.hypot(after.x-before.x,after.z-before.z)>.1,"movement failed");
 await page.selectOption("#gender","23");await page.waitForFunction(()=>window.arenaPreview().gender===23);
 await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===2);
-await page.screenshot({path:"arena-demo-first-person.png"});
+await page.screenshot({path:"arena-demo-first-person.png"});await page.click("#settings");await page.waitForFunction(()=>window.arenaPreview().settingsOpen===true);await page.locator("#sensitivity").evaluate(el=>{el.value="1.25";el.dispatchEvent(new Event("input",{bubbles:true}))});assert.equal(await page.locator("#sensitivityValue").textContent(),"1.25");await page.click("#closeSettings");await page.waitForFunction(()=>window.arenaPreview().settingsOpen===false);
 await page.keyboard.press("Space");await page.waitForFunction(()=>window.arenaPreview().jumpY>0,{},{timeout:15000});
 await page.keyboard.press("2");await page.waitForFunction(()=>window.arenaPreview().weapon==="sword");
 await page.keyboard.press("f");await page.screenshot({path:"arena-demo-sword.png"});
 await page.keyboard.press("1");await page.waitForFunction(()=>window.arenaPreview().weapon==="bow");
-const ammo=(await state()).ammo;await page.keyboard.down("f");await page.waitForTimeout(700);await page.keyboard.up("f");await page.waitForFunction(ammo=>window.arenaPreview().ammo<ammo,ammo);
+const ammo=(await state()).ammo;await page.keyboard.down("f");await page.waitForFunction(()=>window.arenaPreview().charging===true);await page.screenshot({path:"arena-demo-charge.png"});await page.waitForTimeout(700);await page.keyboard.up("f");await page.waitForFunction(ammo=>window.arenaPreview().ammo<ammo,ammo);
 await page.click("#weather");await page.waitForFunction(()=>window.arenaPreview().weather===1);await page.click("#viewMode");await page.waitForFunction(()=>window.arenaPreview().view===1);
 await page.screenshot({path:"arena-demo-rain.png"});await page.waitForTimeout(200);
-assert.deepEqual(errors,[]);console.log("WebGL TPS/FPS test passed",await state());
+assert.deepEqual(errors,[]);console.log("WebGL TPS/FPS V5 camera, settings, movement and combat test passed",await state());
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
